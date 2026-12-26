@@ -25,8 +25,8 @@
    ],
    "posts": [
     "https://x.com/OpenAI/status/2135466129850249397",
-    "https://x.com/OpenAI/status/2135014448427565210",
-    "https://x.com/OpenAI/status/2133960987606991335"
+    "https://x.com/OpenAI/status/2135114759423078503",
+    "https://x.com/OpenAI/status/2135014448427565210"
    ]
   },
   {
@@ -167,6 +167,7 @@
     }
    ],
    "posts": [
+    "https://x.com/MetaNewsroom/status/2135112407509070165",
     "https://x.com/AIatMeta/status/2134035004175028414"
    ]
   },
@@ -205,6 +206,7 @@
     }
    ],
    "posts": [
+    "https://x.com/MistralAI/status/2135110060615356871",
     "https://x.com/MistralAI/status/2133629913743663493"
    ]
   },
@@ -266,6 +268,53 @@
    "post": "https://x.com/OpenAIDevs/status/2135893530501685493"
   },
   {
+   "fornecedor": "openai",
+   "data": "2026-12-22",
+   "tipo": "recurso",
+   "produto": "ChatGPT",
+   "titulo": "Dot acompanha e transcreve reuniões",
+   "texto": "Com a permissão de todos, o dot transcreve a reunião pelo áudio do computador, responde perguntas em particular e entrega notas e lista de tarefas. Chega aos planos Business e Enterprise, no app para macOS.",
+   "acao": "No Enterprise, o administrador precisa ativar o recurso antes.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-22",
+   "tipo": "recurso",
+   "produto": "ChatGPT for Financial Services",
+   "titulo": "Triagem de empresas e novos dados financeiros",
+   "texto": "A versão para o setor financeiro passa a usar o GPT-6.3 Astra. Ganha filtros para encontrar empresas, busca financeira mais precisa, estimativas de consenso da LSEG e dados de empresas privadas da Grata.",
+   "fonte": "https://openai.com/index/chatgpt-financial-services-updates",
+   "post": "https://x.com/OpenAI/status/2135466129850249397"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-22",
+   "tipo": "recurso",
+   "produto": "Claude",
+   "titulo": "Projetos trocam mensagens entre si, em beta",
+   "texto": "Um projeto pode enviar mensagens aos outros projetos da pessoa. O Claude pede permissão na primeira vez, e dá para desligar a função em cada projeto. Vale para os planos Pro, Max e Ultra.",
+   "fonte": "https://claude.com/changelog/projects-can-message-each-other"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-22",
+   "tipo": "recurso",
+   "produto": "API",
+   "titulo": "Respostas longas podem ser retomadas, em beta",
+   "texto": "Quando a resposta para no limite de tokens ou de tempo, a API pode devolver um código de retomada. Com ele, o Claude continua do ponto em que parou.",
+   "fonte": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-12-22",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "HappyOyster 1.5 Adventure",
+   "texto": "O modelo de mundos interativos aceita comandos em texto para controlar cenas e personagens em tempo real. Gera em 480p ou 720p, e a sessão máxima sobe de 2 para 10 minutos.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
    "fornecedor": "anthropic",
    "data": "2026-12-21",
    "tipo": "modelo",
@@ -311,7 +360,8 @@
    "produto": "Muse",
    "titulo": "Muse Network",
    "texto": "Conecta o Muse de uma pessoa ao de quem ela confia, para comparar agendas, trocar informações e dividir planos.",
-   "fonte": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+   "fonte": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+   "post": "https://x.com/MetaNewsroom/status/2135112407509070165"
   },
   {
    "fornecedor": "mistral",
@@ -320,7 +370,37 @@
    "produto": "API",
    "titulo": "Voxtral 3.1, em prévia",
    "texto": "Nova família de modelos de áudio.",
-   "fonte": "https://docs.mistral.ai/getting-started/changelog"
+   "fonte": "https://docs.mistral.ai/getting-started/changelog",
+   "post": "https://x.com/MistralAI/status/2135110060615356871"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "API e Daybreak",
+   "titulo": "GPT-6.2 Cyber",
+   "texto": "Modelo de cibersegurança para encontrar falhas exploráveis, criar correções e testá-las. O acesso é restrito a clientes selecionados do programa Daybreak Red.",
+   "fonte": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "post": "https://x.com/OpenAI/status/2135114759423078503"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-21",
+   "tipo": "acesso",
+   "produto": "Codex e API",
+   "titulo": "Programa Voyager abre acesso antecipado ao GPT-Ada",
+   "texto": "Empresas e grupos de pesquisa selecionados usam modelos ainda não abertos ao público. O primeiro é o GPT-Ada, no Codex, na API e em plataformas parceiras. O acesso é liberado por caso de uso.",
+   "fonte": "https://openai.com/index/voyager",
+   "post": "https://x.com/OpenAI/status/2135014448427565210"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "Amazon Bedrock",
+   "titulo": "GPT-6.2 Cyber no Bedrock",
+   "texto": "O modelo de cibersegurança da OpenAI chega ao Bedrock para clientes elegíveis. É preciso ter aprovação no programa Daybreak, da OpenAI, e depois pedir o acesso na AWS.",
+   "fonte": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
   },
   {
    "fornecedor": "openai",
@@ -381,7 +461,8 @@
    "produto": "API",
    "titulo": "Mistral 5 Nano e Mistral 5 Flash, em prévia",
    "texto": "Modelos de pesos abertos, pré-treinados com a NVIDIA. O Nano atende alto volume (US$ 0,105 e US$ 0,30 por milhão de tokens); o Flash, agentes e programação (US$ 0,21 e US$ 0,60).",
-   "fonte": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+   "fonte": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+   "post": "https://x.com/MistralAI/status/2133629913743663493"
   },
   {
    "fornecedor": "mistral",
