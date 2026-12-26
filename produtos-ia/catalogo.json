@@ -41,10 +41,15 @@
     {
      "conta": "claudeai",
      "nome": "Claude"
+    },
+    {
+     "conta": "ClaudeDevs",
+     "nome": "ClaudeDevs"
     }
    ],
    "posts": [
     "https://x.com/AnthropicAI/status/2135163825662177436",
+    "https://x.com/ClaudeDevs/status/2135106428486791660",
     "https://x.com/claudeai/status/2135097185549070631"
    ]
   },
@@ -238,12 +243,16 @@
     {
      "conta": "alibaba_cloud",
      "nome": "Alibaba Cloud"
+    },
+    {
+     "conta": "AlibabaGroup",
+     "nome": "Alibaba Group"
     }
    ],
    "posts": [
+    "https://x.com/AlibabaGroup/status/2132787333808455908",
     "https://x.com/Alibaba_Qwen/status/2130971078004724007",
-    "https://x.com/Alibaba_Qwen/status/2127335657353969688",
-    "https://x.com/Alibaba_Qwen/status/2122148127520289151"
+    "https://x.com/Alibaba_Qwen/status/2127335657353969688"
    ]
   }
  ],
@@ -312,7 +321,8 @@
    "produto": "Model Studio",
    "titulo": "HappyOyster 1.5 Adventure",
    "texto": "O modelo de mundos interativos aceita comandos em texto para controlar cenas e personagens em tempo real. Gera em 480p ou 720p, e a sessão máxima sobe de 2 para 10 minutos.",
-   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+   "post": "https://x.com/AlibabaGroup/status/2132787333808455908"
   },
   {
    "fornecedor": "anthropic",
@@ -332,7 +342,8 @@
    "produto": "Claude",
    "titulo": "Claude 3D Builds, em beta",
    "texto": "A pessoa descreve um objeto, e o Claude cria um modelo 3D que pode ser refinado, testado e construído.",
-   "fonte": "https://claude.com/changelog/design-3d-parts-in-claude"
+   "fonte": "https://claude.com/changelog/design-3d-parts-in-claude",
+   "post": "https://x.com/ClaudeDevs/status/2135106428486791660"
   },
   {
    "fornecedor": "microsoft",
