@@ -20,3 +20,10 @@ nav li a{color:#f3f4f6;text-decoration:none}nav li a:hover{color:#d3a656}nav sma
 .edicao code{font:500 14px/1.4 Roboto,sans-serif;color:#d3a656}.edicao strong{color:#d3a656}.edicao ul{list-style:none;padding:0;margin:12px 0}.edicao li{margin-bottom:12px}
 .edicao blockquote{margin:24px 0;padding:16px 20px;background:#161616;font-style:italic}.edicao hr{border:0;border-top:1px solid #2c2c2c;margin:28px 0}
 footer{border-top:1px solid #2c2c2c;color:#a0a5ae;font-size:14px;padding-block:24px}
+.redes{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.redes>span{font-size:14px;color:#a0a5ae;margin-right:4px}
+.redes a{width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--c);border:1px solid transparent}
+.redes a:hover{filter:brightness(1.18)}
+.redes svg{width:22px;height:22px;fill:currentColor}
+.redes .em{--c:#d3a656;color:#14100a}.redes .wa{--c:#25d366}.redes .li{--c:#0a66c2}.redes .fb{--c:#0866ff}.redes .tw{--c:#000;border-color:#5a5a5a}
+@media(max-width:480px){.redes>span{flex-basis:100%}}

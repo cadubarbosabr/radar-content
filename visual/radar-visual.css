@@ -82,15 +82,14 @@
 .rv #view-body code::before,.rv #view-body code::after,.rv #view-body blockquote p::before,.rv #view-body blockquote p::after{content:none}
 .rv #view-body:not(.rv-nova) ul{list-style:none;padding:0;margin:12px 0}
 .rv #view-body:not(.rv-nova) li{padding:0;margin:0 0 12px}
-.rv #modal-nav,.rv #related-section,.rv .rv-share{max-width:none;margin-top:28px;padding-top:24px;border-color:var(--rv-line);text-transform:none;letter-spacing:0;text-align:left}
-.rv #modal-nav button,.rv .rv-share a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;text-transform:none;letter-spacing:0}
+.rv #modal-nav,.rv #related-section{max-width:none;margin-top:28px;padding-top:24px;border-color:var(--rv-line);text-transform:none;letter-spacing:0;text-align:left}
+.rv #modal-nav button{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;text-transform:none;letter-spacing:0}
 .rv #modal-nav button{white-space:nowrap}
-.rv #related-section>p,.rv .rv-share>p{font-size:15px;font-weight:500;color:var(--rv-mute);text-transform:none;letter-spacing:0;margin-bottom:8px}
+.rv #related-section>p{font-size:15px;font-weight:500;color:var(--rv-mute);text-transform:none;letter-spacing:0;margin-bottom:8px}
 .rv #related-list{display:block}
 .rv #related-list a{padding:12px 0;border:0;border-bottom:1px solid var(--rv-line);background:none}
 .rv #related-list a span{font-size:14px;font-weight:400;text-transform:none;letter-spacing:0}
 .rv #related-list a span:last-child{font-size:16px;color:#f3f4f6}
-.rv .rv-share>div{justify-content:flex-start}
 .rv .rv-frase{margin-top:14px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--rv-mute)}
 
 @media(max-width:980px){
@@ -109,3 +108,12 @@
 /* Chamadas longas: no máximo 3 linhas na lista; o título inteiro aparece na leitura */
 .rv #posts-grid h2 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .rv #posts-grid:not(.rv-lista) .rv-hero h2 a{-webkit-line-clamp:4}
+/* Compartilhar: ícones em redes.svg */
+.rv .redes{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rv .redes>span{font-size:14px;color:#a0a5ae;margin-right:4px}
+.rv .redes a{width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--c);border:1px solid transparent}
+.rv .redes a:hover{filter:brightness(1.18)}
+.rv .redes svg{width:22px;height:22px;fill:currentColor}
+.rv .redes .em{--c:#d3a656;color:#14100a}.rv .redes .wa{--c:#25d366}.rv .redes .li{--c:#0a66c2}.rv .redes .fb{--c:#0866ff}.rv .redes .tw{--c:#000;border-color:#5a5a5a}
+@media(max-width:480px){.rv .redes>span{flex-basis:100%}}
+.rv .redes{margin-top:16px}

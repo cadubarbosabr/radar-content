@@ -214,6 +214,17 @@
 
   let lead, conta, voltar = null, fs = Math.min(24, Math.max(16, +guarda.get('fs') || 18));
 
+  const REDES = [['em', 'E-mail'], ['wa', 'WhatsApp'], ['li', 'LinkedIn'], ['fb', 'Facebook'], ['tw', 'X']];
+
+  function compartilha(titulo) {
+    const t = encodeURIComponent(titulo), u = encodeURIComponent(location.href);
+    $('btn-em').href = 'mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u;
+    $('btn-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+    $('btn-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+    $('btn-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+    $('btn-tw').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  }
+
   function montaPainel() {
     const painel = $('modal-panel'), corpo = $('view-body'), caixa = corpo.parentElement, img = $('area-img-container');
     caixa.className = 'rv-ler';
@@ -230,8 +241,18 @@
     const troca = (velho, novo) => { novo.id = velho.id; velho.remove(); return novo; };
     meta.append(troca($('view-category'), cat), troca($('view-author'), el('span')), troca($('view-date'), el('span')));
     lead = el('p', 'rv-lead');
-    caixa.prepend(meta, $('view-title'), lead, img);
-    $('btn-em').parentElement.parentElement.classList.add('rv-share');
+    // Compartilhar: sai do fim da página e vai para logo abaixo do título.
+    const redes = el('div', 'redes'), antiga = $('btn-em').parentElement.parentElement;
+    redes.append(el('span', '', 'Compartilhar'));
+    REDES.forEach(([id, nome]) => {
+      const a = $('btn-' + id);
+      a.className = id; a.title = nome;
+      a.setAttribute('aria-label', (id === 'em' ? 'Enviar por ' : 'Compartilhar no ') + nome);
+      a.innerHTML = '<svg aria-hidden="true"><use href="/visual/redes.svg?v=1#' + id + '"/></svg>';
+      redes.append(a);
+    });
+    antiga.remove();
+    caixa.prepend(meta, $('view-title'), redes, lead, img);
 
     const foto = $('view-img');
     foto.addEventListener('load', () => { if (foto.naturalWidth < LARGURA_MINIMA) img.style.display = 'none'; });
@@ -241,6 +262,7 @@
   function montaLeitura(data) {
     const corpo = $('view-body'), p = partes(data);
     corpo.classList.toggle('rv-nova', !!p);
+    compartilha(p ? p.titulo : limpo(data.title));
     lead.textContent = p ? p.fato : '';
     lead.hidden = !lead.textContent;
     if (generica(data.image, data.date_pt || data.date)) $('area-img-container').style.display = 'none';

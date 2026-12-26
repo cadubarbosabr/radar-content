@@ -168,7 +168,7 @@ if ($p) {
 <link rel="alternate" type="application/rss+xml" title="RADAR | Cadu Barbosa" href="/rss.xml">
 <link rel="icon" type="image/png" href="https://www.cadubarbosa.com.br/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/visual/materia.css?v=1">
+<link rel="stylesheet" href="/visual/materia.css?v=2">
 </head><body>
 <header><div><a class="logo" href="/"><i></i><span>RADAR<small>Cadu Barbosa</small></span></a><a href="/">Todas as notícias</a></div></header>
 <main>
@@ -178,6 +178,16 @@ if ($p) {
 <article>
 <p class="meta"><a href="/?cat=<?= e(rawurlencode($p['categoria'])) ?>"><?= e($p['categoria']) ?></a><span><?= e($p['fonte'] ?: $p['autor']) ?></span><time datetime="<?= date('c', $p['ts']) ?>"><?= date(date('H:i', $p['ts']) === '00:00' ? 'd/m/Y' : 'd/m/Y \à\s H:i', $p['ts']) ?></time></p>
 <h1><?= e($p['titulo']) ?></h1>
+<?php $t = rawurlencode($p['titulo']); $u = rawurlencode($p['url']); ?>
+<div class="redes"><span>Compartilhar</span>
+<?php foreach ([
+    ['em', 'Enviar por E-mail', "mailto:?subject=$t&body=$t%0A%0A$u"],
+    ['wa', 'Compartilhar no WhatsApp', "https://wa.me/?text=$t%20$u"],
+    ['li', 'Compartilhar no LinkedIn', "https://www.linkedin.com/sharing/share-offsite/?url=$u"],
+    ['fb', 'Compartilhar no Facebook', "https://www.facebook.com/sharer/sharer.php?u=$u"],
+    ['tw', 'Compartilhar no X', "https://twitter.com/intent/tweet?text=$t&url=$u"],
+] as [$c, $nome, $href]): ?><a class="<?= $c ?>" href="<?= e($href) ?>" target="_blank" rel="noopener" aria-label="<?= $nome ?>" title="<?= $nome ?>"><svg aria-hidden="true"><use href="/visual/redes.svg?v=1#<?= $c ?>"/></svg></a>
+<?php endforeach ?></div>
 <?php if ($p['nova'] && $p['fato']): ?><p class="lead"><?= e($p['fato']) ?></p><?php endif ?>
 <?php if ($img): ?><img src="<?= e($img) ?>" alt="" width="<?= (int)$tam[0] ?>" height="<?= (int)$tam[1] ?>"><?php endif ?>
 <?php if ($p['nova']): ?>
