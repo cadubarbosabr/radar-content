@@ -1,0 +1,905 @@
+{
+ "atualizado": "2026-12-26",
+ "fornecedores": [
+  {
+   "id": "openai",
+   "nome": "OpenAI",
+   "produtos": "ChatGPT, Codex e API"
+  },
+  {
+   "id": "anthropic",
+   "nome": "Anthropic",
+   "produtos": "Claude, Claude Code e API"
+  },
+  {
+   "id": "google",
+   "nome": "Google",
+   "produtos": "Gemini, AI Studio e API"
+  },
+  {
+   "id": "microsoft",
+   "nome": "Microsoft",
+   "produtos": "Copilot, Copilot Studio e Foundry"
+  },
+  {
+   "id": "amazon",
+   "nome": "Amazon",
+   "produtos": "Bedrock, AgentCore e modelos Amazon"
+  },
+  {
+   "id": "meta",
+   "nome": "Meta",
+   "produtos": "Muse"
+  },
+  {
+   "id": "xai",
+   "nome": "xAI",
+   "produtos": "Grok e API"
+  },
+  {
+   "id": "mistral",
+   "nome": "Mistral",
+   "produtos": "Modelos, Vibe e Studio"
+  },
+  {
+   "id": "deepseek",
+   "nome": "DeepSeek",
+   "produtos": "Modelos, app e API"
+  },
+  {
+   "id": "alibaba",
+   "nome": "Alibaba",
+   "produtos": "Qwen, Wan e Model Studio"
+  }
+ ],
+ "mudancas": [
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-12-25",
+   "tipo": "recurso",
+   "produto": "API de busca",
+   "titulo": "Busca por imagens",
+   "texto": "A API encontra imagens por texto ou por semelhança, pelo mesmo preço da busca de texto.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-23",
+   "tipo": "recurso",
+   "produto": "ChatGPT e Codex",
+   "titulo": "Geração de som em projetos",
+   "texto": "Efeitos sonoros, sons de ambiente, música instrumental e fala criados por texto, no Codex e no Work. Chega aos planos pagos, na web e no desktop. Ainda não está na API.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "Claude e API",
+   "titulo": "Claude Opus 5.6 e Claude Sonnet 5.6",
+   "texto": "Opus 5.6 mira programação longa com agentes e trabalho de conhecimento (US$ 4 de entrada e US$ 20 de saída por milhão de tokens). Sonnet 5.6 atende tarefas bem definidas (US$ 2 e US$ 10).",
+   "acao": "O código feito para a versão 5.5 pode quebrar. Leia o guia de migração antes de trocar.",
+   "fonte": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-21",
+   "tipo": "recurso",
+   "produto": "Claude",
+   "titulo": "Claude 3D Builds, em beta",
+   "texto": "A pessoa descreve um objeto, e o Claude cria um modelo 3D que pode ser refinado, testado e construído.",
+   "fonte": "https://claude.com/changelog/design-3d-parts-in-claude"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "GitHub Copilot",
+   "titulo": "Claude Opus 5.6 e Sonnet 5.6 no Copilot",
+   "texto": "Os dois modelos da Anthropic chegam com disponibilidade geral no GitHub Copilot.",
+   "fonte": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "Amazon Bedrock",
+   "titulo": "Claude Opus 5.6 e Sonnet 5.6 no Bedrock",
+   "texto": "Os modelos chegam à AWS no mesmo dia do lançamento pela Anthropic.",
+   "fonte": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-12-21",
+   "tipo": "recurso",
+   "produto": "Muse",
+   "titulo": "Muse Network",
+   "texto": "Conecta o Muse de uma pessoa ao de quem ela confia, para comparar agendas, trocar informações e dividir planos.",
+   "fonte": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-12-21",
+   "tipo": "modelo",
+   "produto": "API",
+   "titulo": "Voxtral 3.1, em prévia",
+   "texto": "Nova família de modelos de áudio.",
+   "fonte": "https://docs.mistral.ai/getting-started/changelog"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-18",
+   "tipo": "modelo",
+   "produto": "ChatGPT Voice e API",
+   "titulo": "GPT-Live-1.2, com vídeo ao vivo na conversa",
+   "texto": "O modelo de voz passa a receber vídeo durante a chamada. No ChatGPT, Plus e Pro podem mostrar a câmera ou a tela nos apps de celular.",
+   "fonte": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-18",
+   "tipo": "fim",
+   "produto": "ChatGPT desktop e Codex",
+   "titulo": "Fim do suporte a Macs com processador Intel",
+   "texto": "O suporte oficial ao app do ChatGPT, ao Codex CLI e à extensão do Codex termina em 15 de janeiro de 2027. As instalações existentes não serão desativadas.",
+   "acao": "Quem usa Mac com Intel deve planejar a troca de máquina ou o uso pela web.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "prazo": "2027-01-15"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-18",
+   "tipo": "fim",
+   "produto": "Claude Code e outros",
+   "titulo": "Modo automático muda em 16 de fevereiro de 2027",
+   "texto": "Versões antigas dos produtos e alguns gateways deixam de funcionar com o modo automático.",
+   "acao": "Atualize os produtos Claude e verifique o gateway da empresa antes da data.",
+   "fonte": "https://claude.com/changelog/auto-mode-changes-february-16",
+   "prazo": "2027-02-16"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-18",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Helium disponível para todos",
+   "texto": "Sucede o Hydrogen em tarefas de alto volume, subagentes e uso do computador. Contexto de 1 milhão de tokens, nos planos gratuito e pago.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-18-2026"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-12-18",
+   "tipo": "fim",
+   "produto": "GitHub Copilot",
+   "titulo": "Modelos antigos retirados do Copilot",
+   "texto": "O GitHub descontinuou um grupo de modelos em todas as experiências do Copilot. A lista está no anúncio.",
+   "acao": "Confira se a equipe usa algum modelo da lista.",
+   "fonte": "https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-12-17",
+   "tipo": "modelo",
+   "produto": "API",
+   "titulo": "Mistral 5 Nano e Mistral 5 Flash, em prévia",
+   "texto": "Modelos de pesos abertos, pré-treinados com a NVIDIA. O Nano atende alto volume (US$ 0,105 e US$ 0,30 por milhão de tokens); o Flash, agentes e programação (US$ 0,21 e US$ 0,60).",
+   "fonte": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-12-17",
+   "tipo": "recurso",
+   "produto": "Studio",
+   "titulo": "Workflows com disponibilidade geral",
+   "texto": "A automação de fluxos do Mistral Studio sai da prévia.",
+   "fonte": "https://docs.mistral.ai/resources/release-notes/workflows-ga"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-16",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Live 1",
+   "texto": "Modelo de conversa por áudio e vídeo em tempo real, com mais de 70 idiomas. Junto dele sai o Live Duplex 1, que ouve e fala ao mesmo tempo.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-16-2026"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-12-16",
+   "tipo": "modelo",
+   "produto": "Muse",
+   "titulo": "Muse Image 2 e Muse Video 2",
+   "texto": "Novos modelos para criar e editar imagens e vídeos por descrição, com revisão a cada etapa.",
+   "fonte": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-12-16",
+   "tipo": "acesso",
+   "produto": "Muse",
+   "titulo": "Muse chega à Índia",
+   "texto": "O agente pessoal estreia no país, com conexões a marcas locais de compras, alimentação e viagens.",
+   "fonte": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-15",
+   "tipo": "fim",
+   "produto": "API de fine-tuning",
+   "titulo": "Fine-tuning self-service encerrado",
+   "texto": "Não é mais possível criar treinamentos nem consultar o histórico. Os modelos já ajustados funcionam até o modelo base ser desligado.",
+   "acao": "Liste os modelos ajustados em uso e planeje a substituição de cada um.",
+   "fonte": "https://developers.openai.com/api/docs/changelog"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-15",
+   "tipo": "fim",
+   "produto": "Gemini API",
+   "titulo": "Gemini 4 Argon descontinuado",
+   "texto": "As chamadas de projetos existentes vão automaticamente para o Gemini 4 Carbon, com os preços do Carbon. Projetos novos não podem mais usar o Argon.",
+   "acao": "Troque gemini-4-argon por gemini-4-carbon e confira o custo.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-15-2026"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-15",
+   "tipo": "acesso",
+   "produto": "App Gemini para Mac",
+   "titulo": "Uso do computador liberado no plano gratuito",
+   "texto": "O Gemini executa tarefas em arquivos, apps e sites no Mac. Em inglês, para contas pessoais nos Estados Unidos, na Índia, no Japão e na Coreia.",
+   "fonte": "https://gemini.google/release-notes/"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-12-15",
+   "tipo": "recurso",
+   "produto": "Microsoft 365 Copilot",
+   "titulo": "Pesquisador exporta em novos formatos",
+   "texto": "Os relatórios do agente Pesquisador podem sair em PowerPoint, PDF, infográfico e áudio, além de Word e Pages.",
+   "fonte": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12",
+   "tipo": "recurso",
+   "produto": "AgentCore",
+   "titulo": "Runtime V2 vira o padrão",
+   "texto": "Novos agentes usam a versão V2, com início rápido a partir de snapshot e cobrança pelo uso ativo. Os existentes continuam na versão atual.",
+   "fonte": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-14",
+   "tipo": "recurso",
+   "produto": "ChatGPT",
+   "titulo": "Chat e Work viram uma experiência só",
+   "texto": "As abas separadas deixam de existir, e o ChatGPT pode passar sozinho para um raciocínio mais alto em tarefas complexas. ChatGPT e Codex passam a dividir a mesma cota de uso.",
+   "acao": "Reveja o consumo da equipe: a cota agora é compartilhada com o Codex.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-14",
+   "tipo": "recurso",
+   "produto": "App Gemini",
+   "titulo": "Novo agente do Gemini em conversa contínua",
+   "texto": "Recebe várias tarefas ao mesmo tempo, prepara um resumo pela manhã e avisa sobre pendências. Gratuito, começa por Estados Unidos, Canadá, Austrália e Coreia do Sul.",
+   "fonte": "https://gemini.google/release-notes/"
+  },
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-12-14",
+   "tipo": "modelo",
+   "produto": "Web, app e API",
+   "titulo": "DeepSeek-V4.1-Flash-1214",
+   "texto": "Atualização com menos espera por ferramentas e melhor uso do computador. Preço e nome na API não mudam.",
+   "acao": "Quem usa deepseek-flash já recebe a nova versão. Teste os fluxos críticos.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-11",
+   "tipo": "modelo",
+   "produto": "ChatGPT, Codex e API",
+   "titulo": "GPT-6.3 Astra",
+   "texto": "Modelo para programação complexa, design visual e pesquisa. Aceita áudio direto e ganha uma ferramenta para analisar vídeo. O raciocínio persistente, de até 24 horas por turno, está em beta na API.",
+   "fonte": "https://openai.com/index/introducing-gpt-6-3-astra"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-11",
+   "tipo": "acesso",
+   "produto": "Gemini API",
+   "titulo": "Cache do Gemini 4 muda de preço em 12 de janeiro de 2027",
+   "texto": "Gravar no cache passará a custar 1,25 vez o preço de entrada. Em troca, o desconto de 95% na leitura vale por no mínimo 5 minutos.",
+   "acao": "Recalcule o custo de quem depende de cache antes de 12 de janeiro.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026",
+   "prazo": "2027-01-12"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-11",
+   "tipo": "modelo",
+   "produto": "Amazon Bedrock",
+   "titulo": "GPT-6.3 Astra no Bedrock",
+   "texto": "O modelo da OpenAI fica disponível na AWS no mesmo dia do anúncio.",
+   "fonte": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-11",
+   "tipo": "fim",
+   "produto": "AgentCore",
+   "titulo": "Starter Toolkit será descontinuado em 10 de junho de 2027",
+   "texto": "O kit inicial do AgentCore foi arquivado e não recebe mais atualizações.",
+   "acao": "Migre para o AgentCore CLI e o SDK para Python.",
+   "fonte": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html",
+   "prazo": "2027-06-10"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-12-10",
+   "tipo": "recurso",
+   "produto": "Vibe",
+   "titulo": "Vibe Desktop para Linux",
+   "texto": "O aplicativo de trabalho e programação chega ao Linux.",
+   "fonte": "https://docs.mistral.ai/getting-started/changelog"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-09",
+   "tipo": "recurso",
+   "produto": "API",
+   "titulo": "Ferramentas assíncronas",
+   "texto": "O modelo continua trabalhando enquanto uma ferramenta lenta responde, e o resultado é enviado quando estiver pronto.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-08",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Nano Banana 3",
+   "texto": "Geração e edição de imagens com fundo transparente, separação em camadas, SVG e saída em até 8K. Só no plano pago.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-08-2026"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-12-07",
+   "tipo": "acesso",
+   "produto": "Muse",
+   "titulo": "Muse chega à União Europeia",
+   "texto": "O agente pessoal da Meta passa a ser oferecido no bloco.",
+   "fonte": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-12-07",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "HappyWan, vídeo de até 45 segundos",
+   "texto": "Gera vídeo a partir de texto, imagem ou referência, em até 1080p.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-12-04",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "Qwen4-35B-A3B, de código aberto",
+   "texto": "Versão aberta da geração Qwen4, com contexto de 1 milhão de tokens.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-12-03",
+   "tipo": "recurso",
+   "produto": "Muse",
+   "titulo": "Muse Charm, primeiro dispositivo dedicado",
+   "texto": "Primeiro aparelho da Meta feito exclusivamente para o Muse.",
+   "fonte": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-12-02",
+   "tipo": "recurso",
+   "produto": "ChatGPT",
+   "titulo": "Dots chegam ao plano Plus",
+   "texto": "Os agentes que trabalham entre uma conversa e outra ficam disponíveis no Plus em regiões atendidas, e no Pro também na Europa e no Reino Unido.",
+   "fonte": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-12-02",
+   "tipo": "recurso",
+   "produto": "API, Studio e Vibe",
+   "titulo": "Marcação de conteúdo gerado por IA",
+   "texto": "As saídas passam a contar com marcação e Content Credentials, que identificam a origem.",
+   "fonte": "https://docs.mistral.ai/getting-started/changelog"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-12-01",
+   "tipo": "recurso",
+   "produto": "Managed Agents",
+   "titulo": "Claude Managed Agents no Amazon Bedrock, em beta",
+   "texto": "A AWS opera o serviço, cobra o uso e controla o acesso pelo IAM.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-12-01",
+   "tipo": "fim",
+   "produto": "Gemini API",
+   "titulo": "Gemini 2.5 Pro e 2.5 Flash saem de linha",
+   "texto": "As chamadas ao 2.5 Pro passam a ser atendidas automaticamente pelo Gemini 3.8 Flash, com o preço dele. As do 2.5 Flash vão para o Gemini 3.5 Flash-Lite.",
+   "acao": "Atualize o nome do modelo e teste as respostas.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-01-2026"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-12-01",
+   "tipo": "recurso",
+   "produto": "Microsoft 365 Copilot",
+   "titulo": "Conectores passam a gravar em outros sistemas",
+   "texto": "Os conectores federados, que só liam dados, agora criam, atualizam e excluem conteúdo em serviços de terceiros, com a conta e as permissões do usuário.",
+   "acao": "Reveja quais conectores estão liberados e o que cada usuário pode alterar.",
+   "fonte": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-01",
+   "tipo": "modelo",
+   "produto": "Amazon Bedrock",
+   "titulo": "Amazon Ergo-1.0",
+   "texto": "Modelo de raciocínio de pesos abertos da própria Amazon, rápido e econômico, para engenharia de software e agentes.",
+   "fonte": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-12-01",
+   "tipo": "acesso",
+   "produto": "Amazon Bedrock",
+   "titulo": "Dados dos modelos da OpenAI ficam na conta do cliente, em prévia",
+   "texto": "No programa Private Safety Processing, os dados que a AWS retém para análise de segurança ficam no bucket S3 do próprio cliente, com chave própria.",
+   "fonte": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-11-30",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "Claude Sonnet 4.5 desligado",
+   "texto": "Chamadas ao modelo retornam erro na API da Anthropic. A recomendação oficial foi migrar para o Sonnet 5.5.",
+   "acao": "Procure por claude-sonnet-4-5 no código e nas configurações.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-11-24",
+   "tipo": "recurso",
+   "produto": "Microsoft Foundry",
+   "titulo": "Controle de gastos de modelos e agentes, em prévia",
+   "texto": "Define um orçamento em dinheiro ou em tokens. Ao atingir o limite, o sistema envia um alerta ou bloqueia novas chamadas.",
+   "fonte": "https://azure.microsoft.com/updates?id=581323"
+  },
+  {
+   "fornecedor": "meta",
+   "data": "2026-11-24",
+   "tipo": "acesso",
+   "produto": "Muse",
+   "titulo": "Muse se expande para mais países",
+   "texto": "A Meta anuncia a ampliação do agente pessoal, incluindo o Reino Unido.",
+   "fonte": "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-11-23",
+   "tipo": "acesso",
+   "produto": "API e nuvens",
+   "titulo": "Enterprise Frontier Safeguards, em beta",
+   "texto": "Retenção zero para organizações elegíveis nos modelos mais avançados. Cópias criptografadas dos dados ficam na nuvem do próprio cliente.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-11-23",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "Claude Opus 4.5 será desligado em 22 de janeiro de 2027",
+   "texto": "A Anthropic anunciou a descontinuação do modelo na API e recomendou o Opus 5.5.",
+   "acao": "Migre antes de 22 de janeiro de 2027.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview",
+   "prazo": "2027-01-22"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-11-23",
+   "tipo": "recurso",
+   "produto": "Microsoft Foundry",
+   "titulo": "Agent insights com disponibilidade geral",
+   "texto": "Analisa o histórico de execução dos agentes, agrupa falhas parecidas e mostra o que corrigir primeiro.",
+   "fonte": "https://azure.microsoft.com/updates?id=581363"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-11-19",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "grok-build-0.1 desligado",
+   "texto": "O modelo deixou de ser atendido na API.",
+   "acao": "Troque por um modelo Grok atual.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-11-18",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Neon",
+   "texto": "Inteligência avançada com execução rápida em engenharia de software e pesquisa. US$ 3 de entrada e US$ 15 de saída por milhão de tokens.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#11-18-2026"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-11-17",
+   "tipo": "modelo",
+   "produto": "ChatGPT Work e Codex",
+   "titulo": "GPT-6.2 Astra e GPT-6.2 Sol",
+   "texto": "Astra é voltado a trabalho complexo; Sol equilibra raciocínio e velocidade para o dia a dia. Estreiam em prévia no Work e no Codex.",
+   "fonte": "https://openai.com/index/introducing-gpt-6-2-astra-sol"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-11-16",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "Qwen4-Max",
+   "texto": "Novo modelo principal, com texto, imagem, vídeo e raciocínio. Compatível com as APIs da OpenAI e da Anthropic.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-11",
+   "tipo": "recurso",
+   "produto": "Copilot Studio",
+   "titulo": "Memória nos agentes com o harness do Copilot",
+   "texto": "Os agentes guardam preferências e contexto entre conversas. A disponibilidade geral está em implantação.",
+   "fonte": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-11-13",
+   "tipo": "recurso",
+   "produto": "ChatGPT",
+   "titulo": "ChatGPT Wallet",
+   "texto": "O agente pode fazer compras com cartão salvo, sempre com aprovação por biometria. Começa por assinantes Pro nos Estados Unidos.",
+   "fonte": "https://openai.com/index/introducing-chatgpt-wallet"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-11-13",
+   "tipo": "recurso",
+   "produto": "API",
+   "titulo": "Responses API, em prévia",
+   "texto": "Novo formato de API para conversas e agentes.",
+   "fonte": "https://docs.mistral.ai/getting-started/changelog"
+  },
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-11-13",
+   "tipo": "recurso",
+   "produto": "API",
+   "titulo": "Recursos do app abertos na API",
+   "texto": "Busca na web, leitura de arquivos e links, voz, OCR e verificação de segurança ficam disponíveis para desenvolvedores.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-11-12",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Hydrogen",
+   "texto": "Modelo rápido para programação e agentes no dia a dia, com plano gratuito. No pago, US$ 1,50 e US$ 7,50 por milhão de tokens.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#11-12-2026"
+  },
+  {
+   "fornecedor": "mistral",
+   "data": "2026-11-12",
+   "tipo": "recurso",
+   "produto": "Studio e API",
+   "titulo": "Limite de gastos no painel",
+   "texto": "Administradores podem definir limites de gasto.",
+   "fonte": "https://docs.mistral.ai/resources/release-notes/2026-11-12-spending-limits-in-admin-panel"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-11-10",
+   "tipo": "modelo",
+   "produto": "Gemini API",
+   "titulo": "Gemini Carbon",
+   "texto": "Modelo de raciocínio para programação prolongada, ciência e defesa cibernética.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#11-10-2026"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-11-09",
+   "tipo": "modelo",
+   "produto": "Claude e API",
+   "titulo": "Claude Fable 5.2 e Claude Mythos 5.2",
+   "texto": "Para raciocínio exigente e agentes de longa duração (US$ 8 e US$ 40 por milhão de tokens). O Mythos 5.2 só é liberado para organizações verificadas.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-11-09",
+   "tipo": "fim",
+   "produto": "Amazon Bedrock",
+   "titulo": "Modelos da Stability AI serão desligados em 9 de maio de 2027",
+   "texto": "Os 16 modelos passaram ao estado legado, etapa anterior ao desligamento.",
+   "acao": "Escolha outro modelo de imagem antes de maio de 2027.",
+   "fonte": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html",
+   "prazo": "2027-05-09"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-11-04",
+   "tipo": "modelo",
+   "produto": "ChatGPT",
+   "titulo": "Images 2.6",
+   "texto": "Gera imagens mais rápido e preserva melhor os detalhes entre edições. A criação de GIFs chega ao ChatGPT.",
+   "fonte": "https://openai.com/index/introducing-images-2-6"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-11-04",
+   "tipo": "recurso",
+   "produto": "Microsoft 365 Copilot",
+   "titulo": "Cowork usa o Edge do próprio computador",
+   "texto": "O Cowork navega, preenche formulários e conclui etapas em sites onde a pessoa já está conectada. Senhas e cookies permanecem no dispositivo.",
+   "fonte": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-11-02",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "Modelos antigos de imagem aposentados",
+   "texto": "Chamadas a grok-imagine-image-quality e grok-imagine-image-pro passam a ser atendidas pelo grok-imagine-image-2.0 em qualidade baixa, por preço menor.",
+   "acao": "Confira se a qualidade das imagens ainda atende.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-10-30",
+   "tipo": "recurso",
+   "produto": "Gemini API",
+   "titulo": "Ferramenta de uso do computador sai da prévia",
+   "texto": "O recurso que permite ao modelo operar interfaces passa a ter disponibilidade geral.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#10-30-2026"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-10-27",
+   "tipo": "recurso",
+   "produto": "API",
+   "titulo": "Regras próprias de moderação",
+   "texto": "O cliente define, em cada chamada, como o Grok trata conteúdo adulto, violência e linguagem ofensiva.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-10-22",
+   "tipo": "acesso",
+   "produto": "API",
+   "titulo": "Claude no Google Cloud operado pela Anthropic",
+   "texto": "A API do Claude passa a ser acessada pelo projeto no Google Cloud, com IAM e cobrança pelo Marketplace.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-10-17",
+   "tipo": "recurso",
+   "produto": "API de busca",
+   "titulo": "Buscador próprio aberto para uso",
+   "texto": "A DeepSeek libera na API o mecanismo de busca que usa nos próprios produtos.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-10",
+   "tipo": "recurso",
+   "produto": "Copilot Studio",
+   "titulo": "Agentes abertos por MCP e A2A, em prévia",
+   "texto": "Um agente pode ser chamado por outras ferramentas e orquestradores, com autenticação pelo Microsoft Entra ID.",
+   "fonte": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-10-14",
+   "tipo": "modelo",
+   "produto": "API de voz",
+   "titulo": "Grok Voice 3.0",
+   "texto": "Mesmo preço da versão 2.0, que foi descontinuada. Quem usa o nome grok-voice-latest foi atualizado automaticamente.",
+   "acao": "Quem fixou grok-voice-2.0 deve trocar para a 3.0.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "google",
+   "data": "2026-10-13",
+   "tipo": "modelo",
+   "produto": "Gemini app e API",
+   "titulo": "Gemini 4 Argon",
+   "texto": "Primeiro modelo da geração Gemini 4, voltado a programação, agentes, matemática e ciência.",
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#10-13-2026"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-10-07",
+   "tipo": "modelo",
+   "produto": "Claude e API",
+   "titulo": "Claude Haiku 5.5",
+   "texto": "Modelo para alto volume e baixa latência, com contexto de 1 milhão de tokens.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-09-29",
+   "tipo": "recurso",
+   "produto": "ChatGPT",
+   "titulo": "Estreia dos dots, agentes sempre ativos",
+   "texto": "Agentes com computador próprio na nuvem, que seguem um objetivo e trazem o resultado para revisão. No mesmo dia chega o Codex Cloud, com tarefas que continuam mesmo com o computador desligado.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-09-28",
+   "tipo": "modelo",
+   "produto": "Claude e API",
+   "titulo": "Claude Sonnet 5.5",
+   "texto": "Disponível na API da Anthropic e nas nuvens da Amazon, do Google e da Microsoft.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "microsoft",
+   "data": "2026-09-23",
+   "tipo": "recurso",
+   "produto": "Microsoft 365 Copilot",
+   "titulo": "Copilot Cowork para delegar trabalho",
+   "texto": "A pessoa descreve o resultado que quer, e o Cowork reúne contexto de e-mails, reuniões e arquivos e executa as etapas com aprovação.",
+   "fonte": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes"
+  },
+  {
+   "fornecedor": "anthropic",
+   "data": "2026-09-22",
+   "tipo": "modelo",
+   "produto": "Claude e API",
+   "titulo": "Claude Opus 5.5",
+   "texto": "Contexto de 1 milhão de tokens e preço menor que o do Opus 5: US$ 4 e US$ 20, contra US$ 5 e US$ 25.",
+   "fonte": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-09-21",
+   "tipo": "modelo",
+   "produto": "Grok e API",
+   "titulo": "Grok 4.7",
+   "texto": "Modelo para programação, agentes e trabalho de conhecimento, com contexto de 500 mil tokens. Parte de US$ 2 de entrada e US$ 6 de saída por milhão de tokens.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-09-11",
+   "tipo": "fim",
+   "produto": "ChatGPT",
+   "titulo": "GPTs personalizados serão aposentados",
+   "texto": "A OpenAI planeja encerrar os GPTs personalizados e oferecer migração para plugins. Os prazos variam por plano e espaço de trabalho.",
+   "acao": "Levante quais GPTs a empresa usa, quem os criou e quem depende deles.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-09-10",
+   "tipo": "modelo",
+   "produto": "API",
+   "titulo": "DeepSeek-V4.1-Flash",
+   "texto": "Menor modelo da nova arquitetura, com compreensão visual nativa.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-09-03",
+   "tipo": "modelo",
+   "produto": "ChatGPT e API",
+   "titulo": "GPT-6 Astra",
+   "texto": "Primeiro modelo da geração GPT-6, com avanços em programação, pesquisa e uso do computador. Começa com um grupo limitado de organizações.",
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-08-26",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "Assistants API desligada",
+   "texto": "A Assistants API deixou de funcionar. A substituição oficial é a combinação de Responses API e Conversations API.",
+   "acao": "Integrações antigas precisam migrar para a Responses API.",
+   "fonte": "https://developers.openai.com/api/docs/changelog"
+  },
+  {
+   "fornecedor": "openai",
+   "data": "2026-08-26",
+   "tipo": "fim",
+   "produto": "API",
+   "titulo": "Modelos de transcrição serão desligados em 26 de fevereiro de 2027",
+   "texto": "A lista inclui whisper-1, gpt-4o-transcribe e gpt-4o-mini-transcribe.",
+   "acao": "Migre para gpt-transcribe ou gpt-live-transcribe.",
+   "fonte": "https://developers.openai.com/api/docs/changelog",
+   "prazo": "2027-02-26"
+  },
+  {
+   "fornecedor": "deepseek",
+   "data": "2026-08-13",
+   "tipo": "modelo",
+   "produto": "Web, app e API",
+   "titulo": "DeepSeek-V4-Pro com disponibilidade geral",
+   "texto": "A versão final chega ao app, à web e à API, com foco em agentes.",
+   "fonte": "https://api-docs.deepseek.com/updates"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-08-12",
+   "tipo": "modelo",
+   "produto": "Grok e API",
+   "titulo": "Grok 4.6",
+   "texto": "Contexto de 500 mil tokens, entrada de texto e imagem e níveis de raciocínio ajustáveis.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-08-11",
+   "tipo": "recurso",
+   "produto": "Grok",
+   "titulo": "Grok Bot",
+   "texto": "Agentes duradouros que trabalham em um computador na nuvem, com mensagens, aprovações, conectores e rotinas.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-08-06",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "Wan3.0-Video",
+   "texto": "Vídeo de até 30 segundos a partir de texto, imagem, vídeo e áudio.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
+   "fornecedor": "alibaba",
+   "data": "2026-08-02",
+   "tipo": "modelo",
+   "produto": "Model Studio",
+   "titulo": "Qwen3.8-Max",
+   "texto": "Modelo de 2,4 trilhões de parâmetros, voltado a programação e tarefas de escritório.",
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  {
+   "fornecedor": "amazon",
+   "data": "2026-07-30",
+   "tipo": "fim",
+   "produto": "Amazon Bedrock",
+   "titulo": "Bedrock Agents fecha para novos clientes",
+   "texto": "O serviço passa a se chamar Bedrock Agents Classic. Quem já usa continua normalmente; a indicação para novos projetos é o AgentCore.",
+   "acao": "Comece projetos novos no AgentCore.",
+   "fonte": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+  },
+  {
+   "fornecedor": "xai",
+   "data": "2026-07-08",
+   "tipo": "modelo",
+   "produto": "Grok e API",
+   "titulo": "Grok 4.5",
+   "texto": "Modelo para programação e agentes, por US$ 2 de entrada e US$ 6 de saída por milhão de tokens.",
+   "fonte": "https://docs.x.ai/developers/release-notes"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # /produtos-ia/openai, /produtos-ia/tudo e /produtos-ia/sitemap.xml
+    RewriteRule ^([a-z]+)/?$ index.php?v=$1 [L,QSA]
+    RewriteRule ^sitemap\.xml$ index.php?v=sitemap [L]
+</IfModule>
