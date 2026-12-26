@@ -3,7 +3,7 @@
 set -u
 SITE="${SITE:-$HOME/domains/radar.cadubarbosa.com.br/public_html}"
 URL="${URL:-https://radar.cadubarbosa.com.br}"
-ZIP="$(cd "$(dirname "$0")" && pwd)/radar-produtos-ia.zip"
+ZIP="$(cd "$(dirname "$0")" && pwd)/radar-produtos-ia-v2.zip"
 parar() { echo "PAROU: $1"; exit 1; }
 cd "$SITE" 2>/dev/null && [ -f default.php ] || parar "não achei o site em $SITE. Nada foi alterado."
 [ -f "$ZIP" ] || parar "não achei $ZIP. Nada foi alterado."
@@ -39,5 +39,7 @@ testa() {
 testa "?v=$RANDOM" 'href="/produtos-ia/"' "a página inicial"
 testa "produtos-ia/?v2=$RANDOM" 'Prazos que' "a área nova"
 testa "produtos-ia/openai?v2=$RANDOM" 'OpenAI: o que mudou' "a página da OpenAI"
+testa "produtos-ia/google?v3=$RANDOM" 'data-post="' "a parte dos posts do X"
+testa "produtos-ia/x.js?v=1" 'platform.twitter.com' "o script dos posts"
 testa "produtos-ia/sitemap.xml" '<urlset' "o sitemap da área"
 echo "PRONTO: $URL/produtos-ia/"
