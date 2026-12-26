@@ -32,3 +32,8 @@ Cada fornecedor tem `x` (contas oficiais) e `posts` (até três posts em destaqu
 
 Os posts são incorporados um a um, pelo widget oficial. A linha do tempo de perfil não é usada porque está quebrada no próprio X (erro `hydrateRoot is not a function`, visto em 26/12/2026).
 O `.htaccess` desta pasta libera `platform.twitter.com` só nesta área.
+
+## Rotina diária
+
+Uma tarefa agendada do Claude acrescenta mudanças e posts ao `catalogo.json` do `main`, uma vez por dia.
+Antes de gravar, ela roda `validar.py ANTERIOR NOVO`, que barra fonte fora do domínio do fornecedor, post de conta não mapeada e alteração do histórico. Contas e fornecedores só mudam à mão.
