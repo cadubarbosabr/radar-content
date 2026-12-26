@@ -4,52 +4,237 @@
   {
    "id": "openai",
    "nome": "OpenAI",
-   "produtos": "ChatGPT, Codex e API"
+   "produtos": "ChatGPT, Codex e API",
+   "x": [
+    {
+     "conta": "OpenAI",
+     "nome": "OpenAI"
+    },
+    {
+     "conta": "OpenAIDevs",
+     "nome": "OpenAI Developers"
+    },
+    {
+     "conta": "OpenAINewsroom",
+     "nome": "OpenAI Newsroom"
+    }
+   ],
+   "posts": [
+    "https://x.com/OpenAIDevs/status/2135893530501685493",
+    "https://x.com/OpenAI/status/2135466129850249397",
+    "https://x.com/OpenAI/status/2135014448427565210"
+   ]
   },
   {
    "id": "anthropic",
    "nome": "Anthropic",
-   "produtos": "Claude, Claude Code e API"
+   "produtos": "Claude, Claude Code e API",
+   "x": [
+    {
+     "conta": "AnthropicAI",
+     "nome": "Anthropic"
+    },
+    {
+     "conta": "claudeai",
+     "nome": "Claude"
+    }
+   ],
+   "posts": [
+    "https://x.com/AnthropicAI/status/2135163825662177436",
+    "https://x.com/claudeai/status/2135097185549070631"
+   ]
   },
   {
    "id": "google",
    "nome": "Google",
-   "produtos": "Gemini, AI Studio e API"
+   "produtos": "Gemini, AI Studio e API",
+   "x": [
+    {
+     "conta": "GoogleAI",
+     "nome": "Google AI"
+    },
+    {
+     "conta": "GoogleDeepMind",
+     "nome": "Google DeepMind"
+    },
+    {
+     "conta": "GoogleAIStudio",
+     "nome": "Google AI Studio"
+    },
+    {
+     "conta": "antigravity",
+     "nome": "Google Antigravity"
+    },
+    {
+     "conta": "GoogleCloudTech",
+     "nome": "Google Cloud Tech"
+    },
+    {
+     "conta": "GeminiApp",
+     "nome": "Google Gemini"
+    },
+    {
+     "conta": "Gemini_Notebook",
+     "nome": "Gemini Notebook"
+    }
+   ],
+   "posts": [
+    "https://x.com/antigravity/status/2135071849931559109",
+    "https://x.com/GoogleAI/status/2133964671229026316",
+    "https://x.com/GoogleAI/status/2133231268032651678"
+   ]
   },
   {
    "id": "microsoft",
    "nome": "Microsoft",
-   "produtos": "Copilot, Copilot Studio e Foundry"
+   "produtos": "Copilot, Copilot Studio e Foundry",
+   "x": [
+    {
+     "conta": "MSFTCopilot",
+     "nome": "Microsoft Copilot"
+    },
+    {
+     "conta": "Azure",
+     "nome": "Microsoft Azure"
+    },
+    {
+     "conta": "github",
+     "nome": "GitHub"
+    },
+    {
+     "conta": "code",
+     "nome": "Visual Studio Code"
+    },
+    {
+     "conta": "MicrosoftAI",
+     "nome": "Microsoft AI"
+    },
+    {
+     "conta": "AIFoundryDevs",
+     "nome": "Azure AI Foundry"
+    }
+   ],
+   "posts": [
+    "https://x.com/MSFTCopilot/status/2135428121419456870",
+    "https://x.com/Azure/status/2135139027569324525",
+    "https://x.com/github/status/2135138004805030288"
+   ]
   },
   {
    "id": "amazon",
    "nome": "Amazon",
-   "produtos": "Bedrock, AgentCore e modelos Amazon"
+   "produtos": "Bedrock, AgentCore e modelos Amazon",
+   "x": [
+    {
+     "conta": "awscloud",
+     "nome": "Amazon Web Services"
+    },
+    {
+     "conta": "kirodotdev",
+     "nome": "Kiro"
+    },
+    {
+     "conta": "AmazonScience",
+     "nome": "Amazon Science"
+    },
+    {
+     "conta": "amazonnews",
+     "nome": "Amazon News"
+    }
+   ],
+   "posts": [
+    "https://x.com/awscloud/status/2135080409322942750",
+    "https://x.com/kirodotdev/status/2133970604046864638",
+    "https://x.com/kirodotdev/status/2127840220779303423"
+   ]
   },
   {
    "id": "meta",
    "nome": "Meta",
-   "produtos": "Muse"
+   "produtos": "Muse",
+   "x": [
+    {
+     "conta": "AIatMeta",
+     "nome": "AI at Meta"
+    },
+    {
+     "conta": "MetaNewsroom",
+     "nome": "Meta Newsroom"
+    }
+   ],
+   "posts": [
+    "https://x.com/AIatMeta/status/2134035004175028414"
+   ]
   },
   {
    "id": "xai",
    "nome": "xAI",
-   "produtos": "Grok e API"
+   "produtos": "Grok e API",
+   "x": [
+    {
+     "conta": "SpaceXSI",
+     "nome": "SpaceX Super Intelligence"
+    },
+    {
+     "conta": "build",
+     "nome": "Grok Build"
+    },
+    {
+     "conta": "grok",
+     "nome": "Grok"
+    }
+   ],
+   "posts": [
+    "https://x.com/build/status/2133598724538744852",
+    "https://x.com/SpaceXSI/status/2127548009206669335",
+    "https://x.com/SpaceXSI/status/2120584928983441826"
+   ]
   },
   {
    "id": "mistral",
    "nome": "Mistral",
-   "produtos": "Modelos, Vibe e Studio"
+   "produtos": "Modelos, Vibe e Studio",
+   "x": [
+    {
+     "conta": "MistralAI",
+     "nome": "Mistral"
+    }
+   ],
+   "posts": [
+    "https://x.com/MistralAI/status/2133629913743663493"
+   ]
   },
   {
    "id": "deepseek",
    "nome": "DeepSeek",
-   "produtos": "Modelos, app e API"
+   "produtos": "Modelos, app e API",
+   "x": [
+    {
+     "conta": "deepseek_ai",
+     "nome": "DeepSeek"
+    }
+   ],
+   "posts": []
   },
   {
    "id": "alibaba",
    "nome": "Alibaba",
-   "produtos": "Qwen, Wan e Model Studio"
+   "produtos": "Qwen, Wan e Model Studio",
+   "x": [
+    {
+     "conta": "Alibaba_Qwen",
+     "nome": "Qwen"
+    },
+    {
+     "conta": "alibaba_cloud",
+     "nome": "Alibaba Cloud"
+    }
+   ],
+   "posts": [
+    "https://x.com/Alibaba_Qwen/status/2130971078004724007",
+    "https://x.com/Alibaba_Qwen/status/2127335657353969688",
+    "https://x.com/Alibaba_Qwen/status/2122148127520289151"
+   ]
   }
  ],
  "mudancas": [
@@ -69,7 +254,8 @@
    "produto": "ChatGPT e Codex",
    "titulo": "Geração de som em projetos",
    "texto": "Efeitos sonoros, sons de ambiente, música instrumental e fala criados por texto, no Codex e no Work. Chega aos planos pagos, na web e no desktop. Ainda não está na API.",
-   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "post": "https://x.com/OpenAIDevs/status/2135893530501685493"
   },
   {
    "fornecedor": "anthropic",
@@ -79,7 +265,8 @@
    "titulo": "Claude Opus 5.6 e Claude Sonnet 5.6",
    "texto": "Opus 5.6 mira programação longa com agentes e trabalho de conhecimento (US$ 4 de entrada e US$ 20 de saída por milhão de tokens). Sonnet 5.6 atende tarefas bem definidas (US$ 2 e US$ 10).",
    "acao": "O código feito para a versão 5.5 pode quebrar. Leia o guia de migração antes de trocar.",
-   "fonte": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+   "fonte": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+   "post": "https://x.com/claudeai/status/2135097185549070631"
   },
   {
    "fornecedor": "anthropic",
@@ -97,7 +284,8 @@
    "produto": "GitHub Copilot",
    "titulo": "Claude Opus 5.6 e Sonnet 5.6 no Copilot",
    "texto": "Os dois modelos da Anthropic chegam com disponibilidade geral no GitHub Copilot.",
-   "fonte": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+   "fonte": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+   "post": "https://x.com/github/status/2135138004805030288"
   },
   {
    "fornecedor": "amazon",
@@ -164,7 +352,8 @@
    "produto": "Gemini API",
    "titulo": "Gemini Helium disponível para todos",
    "texto": "Sucede o Hydrogen em tarefas de alto volume, subagentes e uso do computador. Contexto de 1 milhão de tokens, nos planos gratuito e pago.",
-   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-18-2026"
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-18-2026",
+   "post": "https://x.com/GoogleAI/status/2133964671229026316"
   },
   {
    "fornecedor": "microsoft",
@@ -201,7 +390,8 @@
    "produto": "Gemini API",
    "titulo": "Gemini Live 1",
    "texto": "Modelo de conversa por áudio e vídeo em tempo real, com mais de 70 idiomas. Junto dele sai o Live Duplex 1, que ouve e fala ao mesmo tempo.",
-   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-16-2026"
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#12-16-2026",
+   "post": "https://x.com/GoogleAI/status/2133292186582315093"
   },
   {
    "fornecedor": "meta",
@@ -285,7 +475,8 @@
    "produto": "App Gemini",
    "titulo": "Novo agente do Gemini em conversa contínua",
    "texto": "Recebe várias tarefas ao mesmo tempo, prepara um resumo pela manhã e avisa sobre pendências. Gratuito, começa por Estados Unidos, Canadá, Austrália e Coreia do Sul.",
-   "fonte": "https://gemini.google/release-notes/"
+   "fonte": "https://gemini.google/release-notes/",
+   "post": "https://x.com/GeminiApp/status/2133298338791645281"
   },
   {
    "fornecedor": "deepseek",
@@ -539,7 +730,8 @@
    "produto": "Gemini API",
    "titulo": "Gemini Neon",
    "texto": "Inteligência avançada com execução rápida em engenharia de software e pesquisa. US$ 3 de entrada e US$ 15 de saída por milhão de tokens.",
-   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#11-18-2026"
+   "fonte": "https://ai.google.dev/gemini-api/docs/changelog#11-18-2026",
+   "post": "https://x.com/GoogleAIStudio/status/2123168408678359294"
   },
   {
    "fornecedor": "openai",
@@ -557,7 +749,8 @@
    "produto": "Model Studio",
    "titulo": "Qwen4-Max",
    "texto": "Novo modelo principal, com texto, imagem, vídeo e raciocínio. Compatível com as APIs da OpenAI e da Anthropic.",
-   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+   "fonte": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+   "post": "https://x.com/Alibaba_Qwen/status/2122148127520289151"
   },
   {
    "fornecedor": "microsoft",
@@ -686,7 +879,8 @@
    "produto": "API",
    "titulo": "Regras próprias de moderação",
    "texto": "O cliente define, em cada chamada, como o Grok trata conteúdo adulto, violência e linguagem ofensiva.",
-   "fonte": "https://docs.x.ai/developers/release-notes"
+   "fonte": "https://docs.x.ai/developers/release-notes",
+   "post": "https://x.com/grok/status/2115584612122718296"
   },
   {
    "fornecedor": "anthropic",

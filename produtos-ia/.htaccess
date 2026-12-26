@@ -6,3 +6,7 @@
     RewriteRule ^([a-z]+)/?$ index.php?v=$1 [L,QSA]
     RewriteRule ^sitemap\.xml$ index.php?v=sitemap [L]
 </IfModule>
+# O X só é liberado nesta área; o resto do site mantém a política da raiz.
+<IfModule mod_headers.c>
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://platform.twitter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-src https://platform.twitter.com https://syndication.twitter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+</IfModule>

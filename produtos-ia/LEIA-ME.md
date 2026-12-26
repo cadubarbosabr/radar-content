@@ -25,3 +25,10 @@ Critério: só mudanças relevantes publicadas pelo próprio fornecedor. Resulta
 
 O site consulta, no máximo uma vez por hora, o `produtos-ia/catalogo.json` do branch `main` deste repositório.
 Se ele for válido e tiver `atualizado` mais recente que o arquivo instalado, passa a valer. Se falhar, o site continua com o que já tem.
+
+## Posts do X
+
+Cada fornecedor tem `x` (contas oficiais) e `posts` (até três posts em destaque, do mais novo para o mais antigo). Cada mudança pode ter `post`, com o anúncio no X. Formato: `https://x.com/conta/status/123`.
+
+Os posts são incorporados um a um, pelo widget oficial. A linha do tempo de perfil não é usada porque está quebrada no próprio X (erro `hydrateRoot is not a function`, visto em 26/12/2026).
+O `.htaccess` desta pasta libera `platform.twitter.com` só nesta área.

@@ -8,6 +8,7 @@ date_default_timezone_set('America/Sao_Paulo');
 const SITE = 'https://radar.cadubarbosa.com.br';
 const BASE = '/produtos-ia/';
 const REMOTO = 'https://raw.githubusercontent.com/cadubarbosabr/radar-content/main/produtos-ia/catalogo.json';
+const POST_X = '~^https://x\.com/\w{1,15}/status/\d{5,25}$~D';
 const TIPOS = ['modelo' => 'Modelo novo', 'recurso' => 'Recurso', 'acesso' => 'Acesso e preço', 'fim' => 'Encerramento'];
 const MESES = [1 => 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
@@ -18,8 +19,11 @@ function le($txt) {
     $ids = array_column($c['fornecedores'], 'id');
     foreach ($c['mudancas'] as $m) {
         if (!in_array($m['fornecedor'] ?? '', $ids, true) || !isset(TIPOS[$m['tipo'] ?? '']) || !preg_match('/^\d{4}-\d\d(-\d\d)?$/', $m['data'] ?? '')
-            || empty($m['titulo']) || empty($m['texto']) || empty($m['produto']) || strpos($m['fonte'] ?? '', 'https://') !== 0) return null;
+            || empty($m['titulo']) || empty($m['texto']) || empty($m['produto']) || strpos($m['fonte'] ?? '', 'https://') !== 0
+            || (isset($m['post']) && !preg_match(POST_X, $m['post']))) return null;
     }
+    foreach ($c['fornecedores'] as $f) foreach ($f['posts'] ?? [] as $u) if (!is_string($u) || !preg_match(POST_X, $u)) return null;
+    foreach ($c['fornecedores'] as $f) foreach ($f['x'] ?? [] as $x) if (!preg_match('/^\w{1,15}$/', $x['conta'] ?? '') || empty($x['nome'])) return null;
     return $c;
 }
 // Usa o catálogo instalado ou o do GitHub, o que for mais novo. Consulta o GitHub no máximo uma vez por hora.
@@ -91,7 +95,8 @@ function item($m, $comNome) { global $forn; ?>
 <p class="et"><b class="t-<?= e($m['tipo']) ?>"><?= TIPOS[$m['tipo']] ?></b><?php if ($comNome): ?><a href="<?= BASE . e($m['fornecedor']) ?>"><?= e($forn[$m['fornecedor']]['nome']) ?></a><?php endif ?><span><?= e($m['produto']) ?></span></p>
 <h3><?= e($m['titulo']) ?></h3><p><?= e($m['texto']) ?></p>
 <?php if (!empty($m['acao'])): ?><p class="acao"><b>O que fazer:</b> <?= e($m['acao']) ?></p><?php endif ?>
-<a class="of" href="<?= e($m['fonte']) ?>" target="_blank" rel="noopener">Fonte oficial ↗<span class="sr"> de <?= e($m['titulo']) ?></span></a></div></li>
+<a class="of" href="<?= e($m['fonte']) ?>" target="_blank" rel="noopener">Fonte oficial ↗<span class="sr"> de <?= e($m['titulo']) ?></span></a>
+<?php if (!empty($m['post'])): ?><details class="post"><summary>Post no X</summary><div data-post="<?= e(basename($m['post'])) ?>"><a href="<?= e($m['post']) ?>" target="_blank" rel="noopener">Abrir no X ↗</a></div></details><?php endif ?></div></li>
 <?php }
 function endereco($v, $tipo, $q) { $p = array_filter(['q' => $q, 'tipo' => $tipo], 'strlen'); return BASE . $v . ($p ? '?' . http_build_query($p) : ''); }
 ?><!DOCTYPE html>
@@ -108,7 +113,7 @@ function endereco($v, $tipo, $q) { $p = array_filter(['q' => $q, 'tipo' => $tipo
 <?php endif ?>
 <link rel="icon" type="image/png" href="https://www.cadubarbosa.com.br/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="<?= BASE ?>estilo.css?v=1">
+<link rel="stylesheet" href="<?= BASE ?>estilo.css?v=2">
 </head><body>
 <header><div><a class="logo" href="/"><i></i><span>RADAR<small>Cadu Barbosa</small></span></a><a href="/">Notícias</a></div></header>
 <div class="pag">
@@ -128,6 +133,11 @@ function endereco($v, $tipo, $q) { $p = array_filter(['q' => $q, 'tipo' => $tipo
 <?php if ($prazos): ?><section class="prazos"><h2>Prazos que vêm aí</h2><ul>
 <?php foreach ($prazos as $m): ?><li><time datetime="<?= e($m['prazo']) ?>"><?= date('d/m/Y', strtotime($m['prazo'])) ?></time><a href="<?= BASE . e($m['fornecedor']) ?>#m<?= ancora($m) ?>"><?php if ($v === ''): ?><b><?= e($forn[$m['fornecedor']]['nome']) ?></b> <?php endif ?><?= e(preg_replace('/ em \d{1,2}º? de \p{L}+ de \d{4}$/u', '', $m['titulo'])) ?></a></li>
 <?php endforeach ?></ul></section><?php endif ?>
+<?php if (isset($forn[$v]) && !empty($forn[$v]['x'])): ?>
+<section class="noX"><h2><?= e($forn[$v]['nome']) ?> no X</h2>
+<?php if (!empty($forn[$v]['posts'])): ?><div class="posts"><?php foreach (array_slice($forn[$v]['posts'], 0, 3) as $u): ?><div class="cx" data-post="<?= e(basename($u)) ?>"><a href="<?= e($u) ?>" target="_blank" rel="noopener">Post de @<?= e(explode('/', $u)[3]) ?> ↗</a></div><?php endforeach ?></div><?php endif ?>
+<p class="contas">Contas oficiais: <?php foreach ($forn[$v]['x'] as $i => $x): ?><?= $i ? ' · ' : '' ?><a href="https://x.com/<?= e($x['conta']) ?>" target="_blank" rel="noopener" title="<?= e($x['nome']) ?>">@<?= e($x['conta']) ?></a><?php endforeach ?></p></section>
+<?php endif ?>
 <?php if ($v === ''): foreach ($forn as $id => $f): if (!$por[$id]) continue; ?>
 <section class="forn"><h2><a href="<?= BASE . e($id) ?>"><?= e($f['nome']) ?></a><small><?= e($f['produtos']) ?></small></h2>
 <ol><?php foreach (array_slice($por[$id], 0, 3) as $m) item($m, false) ?></ol>
@@ -140,5 +150,6 @@ function endereco($v, $tipo, $q) { $p = array_filter(['q' => $q, 'tipo' => $tipo
 <?php endif ?>
 <?php endif ?>
 </main></div>
+<?php if ($existe): ?><script src="<?= BASE ?>x.js?v=1" defer></script><?php endif ?>
 <footer><p>Entram aqui apenas mudanças relevantes publicadas pelo próprio fornecedor. Resumos em português feitos pelo Radar.</p><p><a href="/">Radar Cadu Barbosa</a> · <a href="/about">Sobre</a> · <a href="/contact">Contato</a> · <a href="/privacy">Privacidade</a></p></footer>
 </body></html>
