@@ -11,6 +11,10 @@
      "nome": "OpenAI"
     },
     {
+     "conta": "ChatGPT",
+     "nome": "ChatGPT"
+    },
+    {
      "conta": "OpenAIDevs",
      "nome": "OpenAI Developers"
     },
@@ -20,9 +24,9 @@
     }
    ],
    "posts": [
-    "https://x.com/OpenAIDevs/status/2135893530501685493",
     "https://x.com/OpenAI/status/2135466129850249397",
-    "https://x.com/OpenAI/status/2135014448427565210"
+    "https://x.com/OpenAI/status/2135014448427565210",
+    "https://x.com/OpenAI/status/2133960987606991335"
    ]
   },
   {
@@ -214,7 +218,11 @@
      "nome": "DeepSeek"
     }
    ],
-   "posts": []
+   "posts": [
+    "https://x.com/deepseek_ai/status/2132452693746864478",
+    "https://x.com/deepseek_ai/status/2111375640717033777",
+    "https://x.com/deepseek_ai/status/2097930608790167907"
+   ]
   },
   {
    "id": "alibaba",
@@ -321,7 +329,8 @@
    "produto": "ChatGPT Voice e API",
    "titulo": "GPT-Live-1.2, com vídeo ao vivo na conversa",
    "texto": "O modelo de voz passa a receber vídeo durante a chamada. No ChatGPT, Plus e Pro podem mostrar a câmera ou a tela nos apps de celular.",
-   "fonte": "https://openai.com/index/introducing-gpt-live-1-2"
+   "fonte": "https://openai.com/index/introducing-gpt-live-1-2",
+   "post": "https://x.com/OpenAI/status/2133960987606991335"
   },
   {
    "fornecedor": "openai",
@@ -486,7 +495,8 @@
    "titulo": "DeepSeek-V4.1-Flash-1214",
    "texto": "Atualização com menos espera por ferramentas e melhor uso do computador. Preço e nome na API não mudam.",
    "acao": "Quem usa deepseek-flash já recebe a nova versão. Teste os fluxos críticos.",
-   "fonte": "https://api-docs.deepseek.com/updates"
+   "fonte": "https://api-docs.deepseek.com/updates",
+   "post": "https://x.com/deepseek_ai/status/2132452693746864478"
   },
   {
    "fornecedor": "openai",
@@ -495,7 +505,8 @@
    "produto": "ChatGPT, Codex e API",
    "titulo": "GPT-6.3 Astra",
    "texto": "Modelo para programação complexa, design visual e pesquisa. Aceita áudio direto e ganha uma ferramenta para analisar vídeo. O raciocínio persistente, de até 24 horas por turno, está em beta na API.",
-   "fonte": "https://openai.com/index/introducing-gpt-6-3-astra"
+   "fonte": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "post": "https://x.com/OpenAI/status/2131466959531442389"
   },
   {
    "fornecedor": "google",
@@ -598,7 +609,8 @@
    "produto": "ChatGPT",
    "titulo": "Dots chegam ao plano Plus",
    "texto": "Os agentes que trabalham entre uma conversa e outra ficam disponíveis no Plus em regiões atendidas, e no Pro também na Europa e no Reino Unido.",
-   "fonte": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+   "fonte": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "post": "https://x.com/ChatGPT/status/2128207254822519192"
   },
   {
    "fornecedor": "mistral",
@@ -768,7 +780,8 @@
    "produto": "ChatGPT",
    "titulo": "ChatGPT Wallet",
    "texto": "O agente pode fazer compras com cartão salvo, sempre com aprovação por biometria. Começa por assinantes Pro nos Estados Unidos.",
-   "fonte": "https://openai.com/index/introducing-chatgpt-wallet"
+   "fonte": "https://openai.com/index/introducing-chatgpt-wallet",
+   "post": "https://x.com/ChatGPT/status/2121283151729496235"
   },
   {
    "fornecedor": "mistral",
@@ -842,7 +855,8 @@
    "produto": "ChatGPT",
    "titulo": "Images 2.6",
    "texto": "Gera imagens mais rápido e preserva melhor os detalhes entre edições. A criação de GIFs chega ao ChatGPT.",
-   "fonte": "https://openai.com/index/introducing-images-2-6"
+   "fonte": "https://openai.com/index/introducing-images-2-6",
+   "post": "https://x.com/OpenAI/status/2118124944928432327"
   },
   {
    "fornecedor": "microsoft",
