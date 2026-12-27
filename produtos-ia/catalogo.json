@@ -90,7 +90,7 @@
    "posts": [
     "https://x.com/antigravity/status/2135071849931559109",
     "https://x.com/GoogleAI/status/2133964671229026316",
-    "https://x.com/GoogleAI/status/2133231268032651678"
+    "https://x.com/GeminiApp/status/2133238511910396355"
    ]
   },
   {
@@ -539,7 +539,8 @@
    "produto": "App Gemini para Mac",
    "titulo": "Uso do computador liberado no plano gratuito",
    "texto": "O Gemini executa tarefas em arquivos, apps e sites no Mac. Em inglês, para contas pessoais nos Estados Unidos, na Índia, no Japão e na Coreia.",
-   "fonte": "https://gemini.google/release-notes/"
+   "fonte": "https://gemini.google/release-notes/",
+   "post": "https://x.com/GeminiApp/status/2133238511910396355"
   },
   {
    "fornecedor": "microsoft",
@@ -567,7 +568,8 @@
    "titulo": "Chat e Work viram uma experiência só",
    "texto": "As abas separadas deixam de existir, e o ChatGPT pode passar sozinho para um raciocínio mais alto em tarefas complexas. ChatGPT e Codex passam a dividir a mesma cota de uso.",
    "acao": "Reveja o consumo da equipe: a cota agora é compartilhada com o Codex.",
-   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+   "fonte": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "post": "https://x.com/ChatGPT/status/2132537083780825269"
   },
   {
    "fornecedor": "google",
