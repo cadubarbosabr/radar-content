@@ -1,0 +1,58 @@
+# Changelog do Radar
+
+Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
+
+## 26/12/2026
+
+### Tradução e fontes brasileiras (`coletor/`)
+- **Glossário:** corrige termos e nomes de produtos na tradução automática ("crypto" vira criptomoedas; "startup" não vira mais "inicialização"; Anthropic, Gemini, Perplexity e Claude Code ficam intactos).
+- **Falha do tradutor:** a notícia espera a próxima coleta em vez de sair em inglês.
+- **Já publicadas:** 34 notícias com título ou texto errado foram consertadas. Os links antigos redirecionam.
+- **Fontes:** entraram g1 (Tecnologia e Economia), Folha, Estadão, Valor, Agência Brasil e Olhar Digital. O total foi de 68 para 75.
+- **Google Notícias:** fica como reserva, porque traz só o título.
+- **Buscas abertas:** DeepSeek, Tesla e SpaceX só aceitam veículos conhecidos.
+- **Brasil:** no máximo 4 notícias por coleta, com menos repetição do mesmo assunto. Perguntas e tutoriais ficam de fora.
+
+### Resumo da Semana (`resumo/`)
+- Nova área em `/resumo/`, com uma edição por semana e link no menu.
+- A edição é preparada às sextas, às 16h37, e só vai ao ar com a aprovação do dono.
+
+### Notícias do Brasil (`coletor/`)
+- **Fontes:** entraram Mobile Time, Convergência Digital, Teletime, Finsiders, IT Forum e duas buscas em português no Google Notícias. O total foi de 61 para 68.
+- **Vagas:** cada coleta reserva até 2 vagas para o Brasil.
+- **Filtro:** entende termos em português, como "vazamento", "ANPD" e "marco legal". "Game" só barra no título, e "deal" deixou de barrar.
+- **Categorias:** Financial e Consulting voltaram a receber notícias. GoodNews ganhou regra.
+- **Repetições:** histórias brasileiras são comparadas com as dos últimos dias.
+
+### Produtos de IA (`produtos-ia/`)
+- Nova área em `/produtos-ia/`, com o histórico de mudanças de 10 fornecedores, sempre com fonte oficial.
+- Visão geral, página por fornecedor, linha do tempo com busca e filtro, e prazos que vêm aí.
+- Posts oficiais do X, que abrem só no clique.
+- Atualização diária por volta das 21h43, gravada direto no `main` depois de passar por um validador.
+
+### Agenda da coleta (repositório `radar-scheduler`)
+- **Horário:** de hora em hora para duas vezes por dia, às 8h07 e 20h07.
+- **Volume:** de 5 para até 10 notícias por coleta.
+
+### Compartilhamento (`visual/`)
+- Botões de WhatsApp, LinkedIn, Facebook, X e e-mail logo abaixo do título, com as logos.
+
+### SEO (`visual/`)
+- **Endereços:** `/?id=…` virou `/noticia/titulo-da-materia-…`. Os links antigos redirecionam.
+- **Conteúdo:** o texto completo da matéria vem no HTML, com título próprio. Antes, só aparecia via JavaScript.
+- **Sitemap e erros:** o sitemap usa os endereços novos, e página inexistente responde 404.
+
+### Visual e leitura (`visual/`)
+- **Card:** mostra veículo, horário, fato e link da fonte, sem precisar abrir.
+- **Leitura:** painel lateral no computador e tela cheia no celular, com o título uma vez só, fora da imagem.
+- **Fonte original:** ganhou um botão de destaque.
+- **Lista:** opção de ver a página inicial em Cards ou Lista.
+- **Frases repetidas:** a frase em aspas e os textos padrão de "Insight" não aparecem mais nas notícias.
+- **"Na prática":** substitui a chamada de "Insight". O bloco só aparece quando há texto específico da notícia.
+
+## Pendências
+- Confirmar uma coleta iniciada pela agenda nos horários novos e a tradução das notícias que ela publicar.
+- Definir quem escreve o "Na prática", já que o Gemini não será usado.
+- Encontrar uma fonte dedicada a IAM. GoodNews tem regra, mas nenhuma notícia passou nela nos testes.
+- Trocar os links antigos do RSS pelos endereços novos.
+- Reenviar o `sitemap.xml` no Google Search Console.
