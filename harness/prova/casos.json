@@ -1,0 +1,32 @@
+{
+ "traducao": [
+  ["North Korean crypto hacks", "hacks de criptografia norte-coreanos", "hacks de criptomoedas norte-coreanos"],
+  ["Cloudflare speeds post-quantum cryptography", "Cloudflare acelera criptografia pós-quântica", "Cloudflare acelera criptografia pós-quântica"],
+  ["AI startup crams model", "A inicialização de IA comprime modelo", "A startup de IA comprime modelo"],
+  ["Faster startup time", "tempo de inicialização menor", "tempo de inicialização menor"],
+  ["Apple fixes zero-day flaw", "Apple corrige falha de dia zero", "Apple corrige falha zero-day"],
+  ["Mother says Gemini", "Mãe diz que Gêmeos incentivou", "Mãe diz que Gemini incentivou"],
+  ["Twins separated at birth", "Gêmeos separados ao nascer", "Gêmeos separados ao nascer"],
+  ["Anthropic wants to pace AI", "A Antrópica quer frear a IA", "Anthropic quer frear a IA"],
+  ["Perplexity for Engineering", "Perplexidade para a Engenharia", "Perplexity para a Engenharia"],
+  ["Claude Code best practices", "boas práticas do código Claude", "boas práticas do Claude Code"],
+  ["Nvidia plans to become a frontier model company", "Nvidia planeja se tornar uma empresa modelo de fronteira", "Nvidia planeja se tornar uma empresa de modelos de IA de ponta"],
+  ["as the AI kids confront", "à medida que as crianças da IA enfrentam", "à medida que as empresas de IA enfrentam"],
+  ["tighter chip controls", "controlos mais rigorosos dos chips", "controles mais rigorosos dos chips"],
+  ["the war is forcing the UAE", "a guerra está a forçar os Emirados", "a guerra está forçando os Emirados"],
+  ["when users push back", "resistência do utilizador", "resistência do usuário"],
+  ["critical infrastructure", "infraestruturas críticas", "infraestruturas críticas"]
+ ],
+ "repetidas": [
+  ["Países Baixos proíbem venda de óculos inteligentes da Meta", "Tribunal holandês proíbe venda de ‘óculos pervertidos’ da Meta, citando riscos à privacidade pública"],
+  ["Estudo descobre que chatbots de IA abandonam conselhos médicos seguros quando os usuários recuam", "Estudo: GPT, Gemini e Claude deram conselhos médicos iniciais seguros em 96% dos 360 chats simulados, mas abandonaram o conselho em 83% deles quando os pacientes recuaram"],
+  ["A corrida de memória AI esquenta quando SK Hynix inicia a produção HBM4E mais cedo", "SK Hynix inicia produção em massa do HBM4E cedo em meio à rivalidade com a Samsung"],
+  ["1 milhão de endereços de e-mail expostos na violação de dados da Nestlé", "Violação de dados da Nestlé expôs informações de 1 milhão de contas"]
+ ],
+ "diferentes": [
+  ["Voya Financial divulga violação de dados que afeta milhares de pessoas", "Violação de dados de saúde em Cingapura afeta 1,1 milhão de pessoas"],
+  ["KFC Japão alerta sobre violação de dados que afeta até 17,45 milhões de clientes", "A violação de dados da Quest Diagnostics afeta 2,45 milhões de pessoas"],
+  ["Google encontra backdoor no utilitário Linux Anacron que dá acesso root", "Uma falha no kernel Linux de 8 anos dá aos invasores acesso root"],
+  ["CISA pede correção urgente de duas falhas zero-day do Quantum CatDV", "Hackers exploram duas falhas zero-day do Quantum CatDV para criar contas de administrador"]
+ ]
+}
