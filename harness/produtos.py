@@ -89,7 +89,7 @@ def nomes(m):
     out = set()
     for t in (m.get('titulo', ''), m.get('produto', '')):
         for n, seg in re.findall(r'(?<![\w.-])([A-Za-z]\w*(?:[.-]\w+)*)(?: ([A-Z]\w+))?', t):
-            if re.search(r'\d|[a-z][A-Z]|-[A-Z]', n): out |= {n.lower()} | ({f'{n} {seg}'.lower()} if seg else set())
+            if re.search(r'\d|[a-z][A-Z]|-[A-Z]', n): out |= {n.lower()} | ({f'{n} {seg}'.lower()} if seg and n.lower() not in ('github', 'chatgpt') else set())
     return out
 linhas = {'github', 'chatgpt', 'agentcore'} | set(re.findall(r'\w+', ' '.join(f['nome'] + ' ' + f['produtos'] for f in velho['fornecedores']).lower()))  # nome de linha não identifica novidade
 comuns = {f: Counter(n for m in velho['mudancas'] if m['fornecedor'] == f for n in nomes(m)) for f in FONTES}
