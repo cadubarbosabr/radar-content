@@ -1,6 +1,6 @@
 # Rotina do revisor
 
-**Desde 27/12/2026 a rotina agendada é `harness/rascunho/ROTINA.md`.** Esta serve para corrigir o que já está no ar.
+**Desde 27/12/2026 o ciclo agendado roda no GitHub Actions (`harness/rascunho/tratar.py`).** Esta serve para corrigir o que já está no ar.
 
 Roda depois de cada coleta. Lê `harness/MANUAL.md` antes de tudo.
 

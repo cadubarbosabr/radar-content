@@ -1,6 +1,6 @@
 # Rotina: tratar antes de publicar
 
-Ligada em 27/12/2026, com aprovação do dono. Roda às 9h23 e 21h23 de Brasília.
+**Desde 27/12/2026 quem executa é o `publicar.yml` do `radar-scheduler`, às 8h07 e 20h07 de Brasília, com o Copilot (`tratar.py`).** Este passo a passo serve para fazer o ciclo à mão se o GitHub falhar.
 
 Nada vai ao ar sem tratamento. Ler `harness/MANUAL.md` antes de tudo; ele vale inteiro aqui, com uma diferença: rascunho fraco ou repetido é separado antes de sair. Notícia que já está no ar continua sem poder ser apagada.
 
