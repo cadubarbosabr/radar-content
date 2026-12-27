@@ -9,6 +9,11 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 - Nomes e números pesam mais que palavras comuns. Desdobramentos oficiais, como um alerta da CISA ou uma prisão, continuam saindo.
 - Cada notícia barrada aparece na coleta como "REPETIDA".
 
+### Português do Brasil (`coletor/`)
+- As traduções passam do português de Portugal para o do Brasil ("controlos" vira controles; "utilizador", usuário; "está a forçar", está forçando).
+- O glossário ganhou "frontier model company" e gírias como "AI kids".
+- 27 notícias já publicadas foram ajustadas, e três delas ganharam título novo.
+
 ### Entrega automática (repositório `radar-scheduler`)
 - Os instaladores chegam ao site pelo GitHub Actions, por SSH, sem comandos no computador do dono. O workflow confere a identidade do servidor, o commit e o SHA-256 do arquivo.
 
