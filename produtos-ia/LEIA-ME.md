@@ -37,3 +37,7 @@ O `.htaccess` desta pasta libera `platform.twitter.com` só nesta área.
 
 Uma tarefa agendada do Claude acrescenta mudanças e posts ao `catalogo.json` do `main`, uma vez por dia.
 Antes de gravar, ela roda `validar.py ANTERIOR NOVO`, que barra fonte fora do domínio do fornecedor, post de conta não mapeada e alteração do histórico. Contas e fornecedores só mudam à mão.
+
+## Onde fica a versão atual
+
+Desde 27/12/2026 a automação grava no servidor, e o arquivo do `main` pode estar atrás. Antes de editar à mão, parta do arquivo do servidor e ponha `atualizado` mais novo que o dele: o site usa o mais novo dos dois, e em empate usa o do servidor.

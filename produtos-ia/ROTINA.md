@@ -1,5 +1,7 @@
 # Rotina diária do catálogo
 
+**Desde 27/12/2026 quem executa é o `produtos.yml` do `radar-scheduler`, às 21h43 de Brasília, com o Copilot (`harness/produtos.py`).** Entrega direto no servidor, não no `main`. Não busca posts do X. Este passo a passo serve para fazer à mão se o GitHub falhar.
+
 Tarefa diária do portal Radar (https://radar.cadubarbosa.com.br/produtos-ia/): atualizar o catálogo de mudanças oficiais em produtos de IA. Trabalhe sozinho, sem fazer perguntas. Responda em português do Brasil.
 
 REPOSITÓRIO: cadubarbosabr/radar-content.

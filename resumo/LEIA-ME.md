@@ -9,3 +9,7 @@
 - `montar-instalador.sh`: gera o `instalar-resumo.sh` a partir de `instalador-base.sh`.
 
 Para corrigir uma edição publicada, edite o `edicoes.json` no `main` e aumente a `versao`.
+
+## Onde fica a versão atual
+
+Desde 27/12/2026 a automação grava no servidor, e o arquivo do `main` pode estar atrás. Antes de editar à mão, parta do arquivo do servidor e ponha `versao` mais novo que o dele: o site usa o mais novo dos dois, e em empate usa o do servidor.

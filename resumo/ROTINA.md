@@ -1,5 +1,7 @@
 # Rotina semanal do Resumo da Semana
 
+**Desde 27/12/2026 quem executa é o `semana.yml` do `radar-scheduler`, às sextas, 16h37 de Brasília, com o Copilot (`harness/semana.py`).** A edição chega ao dono em uma issue; ele comenta `publicar` ou `ajustar: ...`. A entrega é direto no servidor, não no `main`. Este passo a passo serve para fazer à mão se o GitHub falhar.
+
 Tarefa de sexta-feira do portal Radar (https://radar.cadubarbosa.com.br/resumo/): escrever a edição da semana e apresentá-la ao dono. Responda em português do Brasil.
 
 REPOSITÓRIO: cadubarbosabr/radar-content.
