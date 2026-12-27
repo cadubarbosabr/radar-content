@@ -1,5 +1,7 @@
 # Rotina do revisor
 
+**Desde 27/12/2026 a rotina agendada é `harness/rascunho/ROTINA.md`.** Esta serve para corrigir o que já está no ar.
+
 Roda depois de cada coleta. Lê `harness/MANUAL.md` antes de tudo.
 
 1. **Achar o que é novo.** `python3 harness/revisor/novas.py` lista até 10. Nenhuma nova: encerrar com uma linha, sem mudar nada.

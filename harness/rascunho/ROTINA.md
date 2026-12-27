@@ -1,6 +1,6 @@
 # Rotina: tratar antes de publicar
 
-**Ainda não está ligada.** Vale depois que `coletor/instalar-rascunho.sh` rodar no servidor e o dono aprovar. Até lá vale `harness/revisor/ROTINA.md`.
+Ligada em 27/12/2026, com aprovação do dono. Roda às 9h23 e 21h23 de Brasília.
 
 Nada vai ao ar sem tratamento. Ler `harness/MANUAL.md` antes de tudo; ele vale inteiro aqui, com uma diferença: rascunho fraco ou repetido é separado antes de sair. Notícia que já está no ar continua sem poder ser apagada.
 
