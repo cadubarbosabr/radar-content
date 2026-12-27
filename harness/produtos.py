@@ -2,6 +2,7 @@
 """Procura mudanças nos produtos de IA e acrescenta ao catálogo. Uso: produtos.py ANTERIOR.json NOVO.json
 Sem novidade, não cria o NOVO. Este script lê as fontes oficiais; o modelo seleciona e escreve; produtos-ia/validar.py decide."""
 import html, json, os, re, subprocess, sys, tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -27,7 +28,7 @@ Responda SOMENTE com uma lista JSON, sem usar nenhuma ferramenta. Lista vazia se
 - fornecedor: o id que aparece na FONTE. data: dia do anúncio que está na FONTE, AAAA-MM-DD, de @INICIO@ a @HOJE@.
 - tipo: modelo, recurso, acesso (acesso e preço) ou fim (encerramento).
 - titulo: até 80 caracteres. texto: até 280, dizendo o que muda e para quem. Explique em poucas palavras o produto que o leitor pode não conhecer.
-- fonte: um endereço copiado da linha FONTE ou LINK do próprio trecho.
+- fonte: o endereço da linha LINK do próprio trecho; se não houver LINK, o da linha FONTE.
 - evidencia: de 25 a 200 caracteres copiados letra por letra da FONTE, no idioma dela, que provem a mudança.
 - acao: até 160 caracteres, só se o leitor precisa agir e a FONTE sustenta; senão "". prazo: data futura exata dada pela FONTE, AAAA-MM-DD; senão "".
 - Português do Brasil simples, frases curtas, sem adjetivo de marketing e sem travessão. Nada que não esteja na FONTE.
@@ -73,7 +74,7 @@ def bloco(f):
     return f'\n##### FORNECEDOR {f}\nJÁ NO CATÁLOGO:\n' + '\n'.join(f'- {m["data"]} {m["titulo"]}: {m["texto"]}' for m in recentes[f]) + ''.join(f'\n=== FONTE {u} (fornecedor {f}) ===\n{t}\n' for u, t in ts)
 blocos = {f: bloco(f) for f in FONTES if bloco(f)}
 corpus = {f: ' '.join(t for (g, _), t in lidos.items() if g == f and t) for f in FONTES}
-links = {f: {u.removesuffix('.md.txt') for (g, u) in lidos if g == f} | set(re.findall(r'^LINK (\S+)$', '\n'.join(t for (g, _), t in lidos.items() if g == f and t), re.M)) for f in FONTES}
+links = {f: {u.removesuffix('.md.txt') for (g, u) in lidos if g == f and not re.search(r'rss|feed', u)} | set(re.findall(r'^LINK (\S+)$', '\n'.join(t for (g, _), t in lidos.items() if g == f and t), re.M)) for f in FONTES}
 pedido = PEDIDO.replace('@INICIO@', inicio.isoformat()).replace('@HOJE@', hoje.isoformat())
 
 def monta(itens):
@@ -83,6 +84,21 @@ def valida(itens):
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f: json.dump(monta(itens), f)
     p = subprocess.run([sys.executable, '-I', os.path.join(AQUI, '..', 'produtos-ia', 'validar.py'), sys.argv[1], f.name], capture_output=True, text=True); os.unlink(f.name)
     return [] if p.returncode == 0 else [l[5:] for l in p.stdout.split('\n') if l.startswith('ERRO ')] or ['o validador falhou: ' + p.stderr[-200:]]
+def nomes(m):
+    """Nomes próprios de produto (HappyOyster, GPT-6.2, GPT-6.2 Cyber) do título e do campo produto."""
+    out = set()
+    for t in (m.get('titulo', ''), m.get('produto', '')):
+        for n, seg in re.findall(r'(?<![\w.-])([A-Za-z]\w*(?:[.-]\w+)*)(?: ([A-Z]\w+))?', t):
+            if re.search(r'\d|[a-z][A-Z]|-[A-Z]', n): out |= {n.lower()} | ({f'{n} {seg}'.lower()} if seg else set())
+    return out
+linhas = {'github', 'chatgpt', 'agentcore'} | set(re.findall(r'\w+', ' '.join(f['nome'] + ' ' + f['produtos'] for f in velho['fornecedores']).lower()))  # nome de linha não identifica novidade
+comuns = {f: Counter(n for m in velho['mudancas'] if m['fornecedor'] == f for n in nomes(m)) for f in FONTES}
+def repetida(m):
+    """Título do item do catálogo que conta a mesma novidade: mesmo fornecedor, mesmo produto e até 4 dias de diferença."""
+    try: d = date.fromisoformat(m['data'])
+    except (KeyError, ValueError): return None
+    f = m['fornecedor']; meus = {n for n in nomes(m) if comuns[f][n] < 4 and n not in linhas}
+    return next((a['titulo'] for a in recentes[f] if len(a['data']) == 10 and abs((date.fromisoformat(a['data']) - d).days) <= 4 and meus & nomes(a)), None)
 def confere(m):
     f, e = m.get('fornecedor'), []
     if f not in corpus: return ['fornecedor desconhecido']
@@ -92,10 +108,8 @@ def confere(m):
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', m.get('data', '')) or not inicio.isoformat() <= m['data'] <= hoje.isoformat(): e.append('data fora do período')
     s = numeros_soltos(' '.join(m.get(k, '') for k in ('titulo', 'texto', 'acao')), corpus[f])
     if s: e.append(f'número que não está na FONTE: {s}')
-    # Mesmo nome com versão, mesmo fornecedor, datas próximas: é a mesma novidade
-    nomes = lambda x: {n.lower() for n in re.findall(r'[A-Z][\w.-]*(?: [A-Z][\w.-]*)*[ -]?v?\d+(?:\.\d+)*', x)}
-    for a in recentes[f]:
-        if len(a['data']) == 10 and len(m.get('data', '')) == 10 and re.fullmatch(r'[\d-]+', m['data']) and abs((date.fromisoformat(a['data']) - date.fromisoformat(m['data'])).days) <= 4 and nomes(m.get('titulo', '') + '. ' + m.get('produto', '')) & nomes(a['titulo'] + '. ' + a['produto']): e.append(f'já está no catálogo: {a["titulo"]}'); break
+    a = repetida(m)
+    if a: e.append(f'já está no catálogo: {a}. Retire o item')
     if re.search(r'[—–<>"]', m.get('titulo', '') + m.get('texto', '') + m.get('acao', '')): e.append('travessão, aspas duplas ou HTML')
     return e or valida([final(m)])
 def final(m):
