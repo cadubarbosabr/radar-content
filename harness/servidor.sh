@@ -3,7 +3,7 @@
 # Servidor, porta, usuário, impressão digital e chave vêm do ambiente do workflow.
 set -euo pipefail
 umask 077; mkdir -p ~/.ssh; K="$(mktemp)"; H="$(mktemp)"; trap 'rm -f "$K" "$H"' EXIT
-for i in 1 2 3; do ssh-keyscan -T 15 -p "$PORTA" -t ed25519 "$SERVIDOR" > "$H" 2>/dev/null && [ -s "$H" ] && break; sleep 5; done
+for i in 1 2 3 4 5 6; do ssh-keyscan -T 15 -p "$PORTA" -t ed25519 "$SERVIDOR" > "$H" 2>/dev/null && [ -s "$H" ] && break; sleep $((i * 8)); done
 [ "$(ssh-keygen -lf "$H" | awk '{print $2}')" = "$IMPRESSAO" ] || { echo "ERRO: o servidor não respondeu ou a identidade dele mudou."; exit 1; }
 printf '%s\n' "$CHAVE" | tr -d '\r' > "$K"
 S="$1"; shift; for v in "$@"; do [[ $v =~ ^[A-Z]+=[A-Za-z0-9_-]*$ ]] || { echo "ERRO: valor inválido."; exit 1; }; done

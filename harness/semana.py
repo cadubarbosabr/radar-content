@@ -108,20 +108,29 @@ selecao, mais = escolhe()
 # 2. Cada história, escrita a partir das matérias originais
 HISTORIA = REGRAS + '''Você escreve uma história do Resumo da Semana do Radar, para quem decide em empresas brasileiras. Use as MATÉRIAS originais; o RADAR é só apoio.
 JSON: {"tema","titulo","texto":["parágrafo 1","parágrafo 2"],"muda","falta","evidencias":["..."],"proximos":[{"quando","texto"}]}
-- tema: até 30 caracteres. titulo: até 80, quem fez o quê, claro para leigo.
+- tema: a área, até 30 caracteres, como no EXEMPLO (Identidade e acesso; Brasil, regulação; Agentes de IA; Chips e geopolítica). titulo: até 80, quem fez o quê, claro para leigo. Explique sigla e termo técnico.
 - texto: 2 parágrafos de até 420 caracteres cada: o que aconteceu, depois o que explica ou dimensiona.
-- muda: até 260 caracteres, consequência ou ação concreta para empresas ou pessoas, sustentada pelas matérias.
+- muda: até 260 caracteres, o que o leitor deve fazer ou esperar por causa disso, em linguagem direta. Não repita o texto.
 - falta: até 160 caracteres, o que ainda não se sabe, segundo as matérias.
 - evidencias: de 3 a 6 trechos copiados letra por letra das MATÉRIAS, no idioma delas, com 25 a 180 caracteres, que provem os fatos principais.
-- proximos: até 2 próximos passos que as matérias informam. quando: até 30 caracteres (data exata só se a matéria der; horário convertido para Brasília; senão "Sem data"). texto: até 160. Sem próximo passo: [].
+- proximos: até 2 acontecimentos futuros que as matérias informam (votação, prazo, lançamento, decisão, volta de serviço). Recomendação ao leitor não entra. quando: até 30 caracteres (data exata só se a matéria der; horário convertido para Brasília; senão "Sem data"). texto: até 160. Sem próximo passo: [].
 - A data da matéria não é a data do fato.
+O EXEMPLO mostra só o tom e a densidade. Não use fatos dele.
+''' + '\n=== EXEMPLO ===\n' + json.dumps({k: velho['edicoes'][-1]['historias'][1][k] for k in ('tema', 'titulo', 'texto', 'muda', 'falta')}, ensure_ascii=False) + '\n'
+CONFERE = REGRAS + '''Você revisa um texto do Radar que outra pessoa escreveu. Procure erro, não elogie. JSON: {"graves":["..."],"menores":["..."]}; sem problema, listas vazias.
+Confira cada afirmação com o MATERIAL. É grave o que faria o leitor acreditar em algo falso: fato, número, data, causa ou autoria que o MATERIAL não sustenta; alegação apresentada como certeza; ressalva perdida; data da matéria usada como data do fato; título que não corresponde ao texto.
+É menor: nuance, sigla sem explicação, frase genérica, português ruim, detalhe omitido que não engana.
+Não é problema: resumir, omitir detalhe, trocar palavra por sinônimo fiel, nem a recomendação de "muda", que é do Radar e só precisa fazer sentido diante dos fatos, sem ser atribuída a quem não a fez. Diga o que está errado e o que o MATERIAL diz.
 '''
-CONFERE = REGRAS + '''Você revisa um texto do Radar que outra pessoa escreveu. Procure erro, não elogie. JSON: {"problemas":["..."]}; sem problema, lista vazia.
-Confira cada afirmação com o MATERIAL. É problema: fato, número, data, causa ou autoria que o MATERIAL não sustenta; alegação apresentada como certeza; ressalva perdida; data da matéria usada como data do fato; consequência que não decorre do MATERIAL; frase genérica; título que um leigo não entende ou que não corresponde ao texto; português ruim ou jargão sem explicação. Diga o que está errado e o que o MATERIAL diz. Não aponte gosto pessoal nem formato.
-'''
+NOMES = {'theregister.com': 'The Register', 'theverge.com': 'The Verge', 'reuters.com': 'Reuters', 'arstechnica.com': 'Ars Technica'}
 def nome(u):
-    b = regras.baixa(u)[1]; m = re.search(r'<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\']([^"\'<>]{2,40})["\']', b) or re.search(r'<meta[^>]+content=["\']([^"\'<>]{2,40})["\'][^>]+property=["\']og:site_name["\']', b)
-    return regras.html.unescape(m[1]).strip() if m else re.sub(r'^www\.', '', u.split('/')[2])
+    casa = re.sub(r'^www\.', '', u.split('/')[2])
+    if casa in NOMES: return NOMES[casa]
+    b = regras.baixa(u)[1]
+    for tag in re.findall(r'<meta\b[^>]*og:site_name[^>]*>', b):
+        m = re.search(r'content=(?:"([^"<>]{2,40})"|\'([^\'<>]{2,40})\')', tag)
+        if m: return html.unescape(m[1] or m[2]).strip()
+    return casa
 def materias(h):
     out = []
     for i in h['ids']:
@@ -129,6 +138,7 @@ def materias(h):
         if any(u == x[1] for x in out) or not le_materia(u): continue
         out.append((B[i]['fonte'] if i in B else nome(u), u, le_materia(u)))
     return out[:3]
+notas = []  # observações menores do revisor, para o dono decidir
 def escreve(h):
     """(história, próximos, None) ou (None, None, motivo)"""
     ms = materias(h)
@@ -152,11 +162,14 @@ def escreve(h):
             if re.search(r'[—–<>"]', tudo): e.append('travessão, aspas duplas ou HTML')
             if not e:
                 txt = {k: r[k] for k in ('titulo', 'texto', 'muda', 'falta', 'proximos')}
-                e = pergunta(CONFERE + f'\n=== TEXTO ===\n{json.dumps(txt, ensure_ascii=False)}\n\n=== MATERIAL ===\n{corpo}')['problemas']
+                v = pergunta(CONFERE + f'\n=== TEXTO ===\n{json.dumps(txt, ensure_ascii=False)}\n\n=== MATERIAL ===\n{corpo}')
+                e, menores = list(v['graves']), list(v['menores'])
+                if e: e += menores
             if not e:
+                notas.extend(f'{r["titulo"]}: {m}' for m in menores)
                 fontes = [{'nome': 'Radar', 'url': N[i]['url']} for i in h['ids'] if i in N][:1] + [{'nome': n, 'url': u} for n, u, _ in ms]
                 return {**{k: r[k] for k in ('tema', 'titulo', 'texto', 'muda', 'falta')}, 'fontes': fontes}, r['proximos'], None
-            motivo = '; '.join(map(str, e))[:400]; print('recusada:', r['titulo'], e, file=sys.stderr)
+            motivo = '; '.join(map(str, e))[:220]; print('recusada:', r['titulo'], e, file=sys.stderr)
             nota = EXTRA + CORRIJA(r, e)
         except FALHAS as x: motivo = str(x)[:300]; print('falhou:', h['tema'], x, file=sys.stderr)
     return None, None, motivo
@@ -173,7 +186,7 @@ JSON: {{"titulo","resumo","dias":[{{"data","texto"}}],"agenda":[{{"quando","text
 - titulo: até 80 caracteres, a ideia que liga a semana, em uma frase que se sustenta nos fatos. Se nada liga as histórias, use a mais importante. Não force.
 - resumo: até 300 caracteres.
 - dias: de 3 a 7, em ordem, só dias com fato relevante; data AAAA-MM-DD dentro do período; texto até 130 caracteres. Use o dia em que o fato aconteceu, se o material disser; senão, o dia da notícia no Radar.
-- agenda: de 2 a 5 itens, só dos PRÓXIMOS PASSOS. quando até 30 caracteres, texto até 160. Nada que já tenha passado.
+- agenda: de 2 a 5 itens, acontecimentos futuros dos PRÓXIMOS PASSOS ou das NOTÍCIAS, com o sujeito claro. Recomendação ao leitor não entra. quando até 30 caracteres, texto até 160. Nada que já tenha passado.
 - linkedin: até 1100 caracteres, texto corrido para o LinkedIn sobre a edição, em tom de portal, sem hashtag em excesso, terminando com {fim_url}
 '''
 base = f'\n=== HISTÓRIAS ===\n{json.dumps([{k: h[k] for k in ("titulo", "texto", "muda", "falta")} for h in historias], ensure_ascii=False)}\n=== PRÓXIMOS PASSOS ===\n{json.dumps(prox, ensure_ascii=False)}\n=== NOTÍCIAS DO RADAR ===\n' + '\n'.join(l for l in lista.split('\n'))[:70_000]
@@ -182,15 +195,19 @@ edicao, avisos = None, []
 for _ in range(5):
     try:
         r = limpa(pergunta(ABRE + base + nota)); e = []
-        r['linkedin'] = r['linkedin'].strip()
+        r['linkedin'] = r['linkedin'].strip(); r['dias'].sort(key=lambda d: d['data'])
         ed = {'inicio': ini.isoformat(), 'fim': fim.isoformat(), 'titulo': r['titulo'], 'resumo': r['resumo'], 'total': len(N), 'dias': r['dias'],
               'historias': historias, 'agenda': r['agenda'], 'mais': [{'titulo': m['titulo'], 'tema': m['tema'], 'url': N[m['id']]['url']} for m in mais]}
         tudo = ' '.join([r['titulo'], r['resumo'], *(d['texto'] for d in r['dias']), *(a['quando'] + ' ' + a['texto'] for a in r['agenda']), r['linkedin'].replace(fim_url, '')])
         if s := numeros_soltos(tudo, base + f' {ini.day} {fim.day} {ini.year} {fim.year} {len(N)} {len(historias)}'): e.append(f'número que não está no material: {s}')
         if re.search(r'[—–<>"]', tudo): e.append('travessão, aspas duplas ou HTML')
         if len(r['linkedin']) > 1200 or fim_url not in r['linkedin']: e.append('linkedin longo demais ou sem o link')
+        e += [f'dia {d["data"]} tem {len(d["texto"])} caracteres; o limite é 130' for d in r['dias'] if len(d['texto']) > 130]
         ev, avisos = valida(velho, ed, pasta); e += ev
-        if not e: e = pergunta(CONFERE + f'\n=== TEXTO ===\n{json.dumps(r, ensure_ascii=False)}\n\n=== MATERIAL ===\n{base}')['problemas']
+        if not e:
+            v = pergunta(CONFERE + f'\n=== TEXTO ===\n{json.dumps(r, ensure_ascii=False)}\n\n=== MATERIAL ===\n{base}'); e = list(v['graves'])
+            if e: e += v['menores']
+            else: notas += [f'Abertura: {m}' for m in v['menores']]
         if not e: edicao = ed; break
         print('fechamento recusado:', e, file=sys.stderr); nota = EXTRA + CORRIJA(r, e)
     except FALHAS as x: print('fechamento falhou:', x, file=sys.stderr)
@@ -201,6 +218,7 @@ subprocess.run(['bash', f'{RES}/previa.sh', f'{pasta}/novo.json', f'{pasta}/prev
 md = [f'# {edicao["titulo"]}', f'{ini.strftime("%d/%m")} a {fim.strftime("%d/%m/%Y")}, {len(N)} notícias', edicao['resumo'], '## A semana', *(f'- **{d["data"][8:]}/{d["data"][5:7]}** {d["texto"]}' for d in edicao['dias']), '']
 for h in historias: md += [f'## {h["titulo"]}', f'*{h["tema"]}*', *h['texto'], f'**O que muda:** {h["muda"]}', f'**O que falta saber:** {h["falta"]}', 'Fontes: ' + ', '.join(f'[{f["nome"]}]({f["url"]})' for f in h['fontes'])]
 md += ['## Próximos passos', '\n'.join(f'- **{a["quando"]}:** {a["texto"]}' for a in edicao['agenda']), '## Também foi notícia', '\n'.join(f'- [{m["titulo"]}]({m["url"]})' for m in edicao['mais']), '## Texto para o LinkedIn', r['linkedin']]
-if fora or avisos: md += ['## Pontos de atenção', '\n'.join([f'- Ficou fora: {t}. Motivo: {m}' for t, m in fora] + [f'- {a}' for a in avisos])]
+if not any('brasil' in h['tema'].lower() for h in historias): notas.insert(0, 'Nenhuma história sobre o Brasil nesta edição.')
+if fora or avisos or notas: md += ['## Pontos de atenção', '\n'.join([f'- Ficou fora: {t}. Motivo: {m}' for t, m in fora] + [f'- {a}' for a in avisos + notas])]
 open(f'{pasta}/edicao.md', 'w', encoding='utf-8').write('\n\n'.join(md) + '\n')
 print(f'EDIÇÃO: {edicao["titulo"]} ({len(historias)} histórias)')
