@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: npm install -g @github/copilot && copilot --version
-      - run: python3 harness/rascunho/amostra.py /tmp/P d774076d c307ea50 f190c61e 99862189
+      - run: cp -r harness/rascunho/amostra /tmp/P; curl -s -o /dev/null -w 'radar %{http_code}\n' https://radar.cadubarbosa.com.br/
       - name: Tratar
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Trata os rascunhos com um modelo de IA de linha de comando. Uso: tratar.py PASTA_RASCUNHOS TRATAMENTO.json
+A pasta traz também no-ar.txt, com os títulos publicados nos últimos dias, um por linha.
 O modelo só recebe texto e devolve JSON: não abre site, não roda comando e não tem acesso ao servidor.
 Quem lê a fonte é este script, e quem decide se pode publicar é o validar.py.
 IA_CMD troca o comando (padrão: copilot). SEM_RECENTES=1 ignora as notícias no ar (só para teste)."""
@@ -62,11 +63,10 @@ def le_fonte(md):
 
 def no_ar():
     if os.environ.get('SEM_RECENTES'): return []
-    site = 'https://radar.cadubarbosa.com.br/'
-    meses = sorted(set(re.findall(r'sitemap-posts-\d{4}-\d\d\.xml', regras.baixa(site + 'sitemap.xml')[1])))[-2:]
-    u = [x for m in reversed(meses) for x in re.findall(r'/noticia/([^<]+)-[0-9a-f]{8}</loc>', regras.baixa(site + m)[1])]
-    if not u: sys.exit('PAROU: não consegui ler as notícias no ar; sem isso não dá para barrar repetição.')
-    return [x.replace('-', ' ') for x in u[:80]]
+    try: t = open(os.path.join(PASTA, 'no-ar.txt'), encoding='utf-8').read().split('\n')
+    except FileNotFoundError: t = []
+    if not any(t): sys.exit('PAROU: faltam os títulos no ar; sem eles não dá para barrar repetição.')
+    return [x for x in t if x][:120]
 
 arqs = {hashlib.md5(n.encode()).hexdigest()[:8]: os.path.join(PASTA, n) for n in sorted(os.listdir(PASTA)) if re.fullmatch(r'20.*\.md', n)}
 if not arqs: sys.exit('PAROU: não há rascunhos na pasta.')
@@ -99,6 +99,7 @@ for i in list(faltam):
 
 json.dump(list(prontos.values()), open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 nome = lambda i: re.search(r'^title: "(.*)"', md[i], re.M)[1]
+print('Fontes lidas:', sum(map(bool, fonte.values())), 'de', len(fonte), file=sys.stderr)
 print(f'## Radar: {sum(r["acao"] == "publicar" for r in prontos.values())} para publicar, {sum(r["acao"] != "publicar" for r in prontos.values())} separadas, {len(faltam)} em espera\n')
 for i, r in prontos.items():
     print(f'- **{r["titulo"]}**' + ('' if fonte[i] else ' (fonte bloqueada)') + (f' — {r["alerta"]}' if r['alerta'] else '') if r['acao'] == 'publicar' else f'- Separada: {nome(i)}. {r["motivo"]}')
