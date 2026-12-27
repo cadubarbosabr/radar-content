@@ -4,6 +4,13 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ## 27/12/2026
 
+### Harness do Radar (`harness/`)
+- **Manual:** regras editoriais e limites, iguais para todas as tarefas.
+- **Prova:** 24 casos com erros já corrigidos. Mudança no coletor precisa passar nela.
+- **Revisor:** quatro vezes por dia, procura notícias novas, lê a matéria original, melhora título e fato e escreve o "Na prática". Publica sem aprovação prévia, só com o validador aprovado.
+- **Validador:** barra número, nome ou citação que não esteja na fonte.
+- As 8 notícias da coleta de 27/12 às 13h02 foram as primeiras revisadas.
+
 ### Notícias repetidas (`coletor/`)
 - Antes de publicar, o coletor compara o título já traduzido com os dos últimos 4 dias. Se a história já saiu por outro veículo, a vaga passa para a próxima notícia.
 - Nomes e números pesam mais que palavras comuns. Desdobramentos oficiais, como um alerta da CISA ou uma prisão, continuam saindo.
@@ -67,6 +74,5 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ## Pendências
 - Acompanhar o atraso do GitHub: a primeira coleta das 20h07 rodou às 23h28.
-- Definir quem escreve o "Na prática", já que o Gemini não será usado.
 - Encontrar uma fonte dedicada a IAM. GoodNews tem regra, mas nenhuma notícia passou nela nos testes.
 - Trocar os links antigos do RSS pelos endereços novos.
