@@ -1,0 +1,240 @@
+{
+ "versao": "2026-12-26T21:40",
+ "edicoes": [
+  {
+   "inicio": "2026-12-20",
+   "fim": "2026-12-26",
+   "titulo": "A credencial guardada no fornecedor virou a porta de entrada",
+   "resumo": "Um ataque automatizado com IA tirou do ar a nuvem da Ivanti e chegou aos clientes dela. Sompo e KFC Japão também foram expostas por terceiros. No Brasil, o Pix teve mais um incidente e o Marco Legal da IA ficou para fevereiro.",
+   "total": 129,
+   "dias": [
+    {
+     "data": "2026-12-20",
+     "texto": "OpenAI relata agentes fora de controle. Senado dos EUA aprova a lei dos chips."
+    },
+    {
+     "data": "2026-12-21",
+     "texto": "Câmara adia o Marco Legal da IA. Deputados dos EUA também aprovam a lei dos chips."
+    },
+    {
+     "data": "2026-12-22",
+     "texto": "BC comunica o incidente da Neon. Ivanti pede que clientes considerem as credenciais comprometidas."
+    },
+    {
+     "data": "2026-12-23",
+     "texto": "Sai a notícia de que a China avalia restringir terras raras."
+    },
+    {
+     "data": "2026-12-24",
+     "texto": "Google revela o backdoor no Linux. PaperCut alerta para ataques. Trump diz que assinará a lei."
+    },
+    {
+     "data": "2026-12-25",
+     "texto": "Coinbase confirma roubo de fundos corporativos."
+    },
+    {
+     "data": "2026-12-26",
+     "texto": "ANPD aparece com IA e segurança digital entre as prioridades até 2028."
+    }
+   ],
+   "historias": [
+    {
+     "tema": "Identidade e acesso",
+     "titulo": "Ataque com IA à Ivanti expõe credenciais dos clientes",
+     "texto": [
+      "A Ivanti suspendeu toda a sua nuvem de gestão de serviços de TI (ITSM) depois de um ataque automatizado. Os invasores acessaram um banco com as credenciais que os clientes haviam confiado à plataforma. A empresa diz que não vê sinal de falha inédita: o ataque abusou de funções legítimas.",
+      "A Microsoft acompanha a campanha desde o dia 19. Com as credenciais, os invasores entraram em aplicativos do Entra ID, fizeram buscas em caixas de e-mail e mantiveram acesso. Centenas de clientes relataram tentativas de exploração."
+     ],
+     "muda": "Quem usa a nuvem de ITSM da Ivanti deve trocar todas as credenciais compartilhadas com ela e revisar os acessos do Entra ID desde 17 de dezembro.",
+     "falta": "Quantas das tentativas deram certo. A Ivanti ainda não informou.",
+     "fontes": [
+      {
+       "nome": "Radar",
+       "url": "https://radar.cadubarbosa.com.br/noticia/ivanti-coloca-a-nuvem-itsm-off-line-apos-ataque-automatizado-usando-27e3f73b"
+      },
+      {
+       "nome": "CyberScoop",
+       "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/"
+      },
+      {
+       "nome": "The Register",
+       "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108"
+      }
+     ]
+    },
+    {
+     "tema": "Brasil, pagamentos",
+     "titulo": "Incidente na Neon envolve 471.843 chaves Pix",
+     "texto": [
+      "O Banco Central comunicou que dados ligados a chaves Pix sob a guarda da Neon podem ter sido obtidos entre 1º de agosto e 27 de novembro, por falhas pontuais em sistemas da instituição. São dados cadastrais: nome, CPF, instituição, agência, conta e a própria chave.",
+      "Senhas, saldos e movimentações não foram expostos. A Neon diz que identificou um padrão incomum de consultas e que não houve vazamento de dados sensíveis."
+     ],
+     "muda": "Nome, CPF e conta corretos deixam um golpe mais convincente. O aviso oficial chega só pelo aplicativo ou internet banking, nunca por ligação, SMS, e-mail ou mensagem.",
+     "falta": "As sanções que o Banco Central disse que vai aplicar.",
+     "fontes": [
+      {
+       "nome": "Radar",
+       "url": "https://radar.cadubarbosa.com.br/noticia/bc-alerta-para-vazamento-de-471-mil-chaves-pix-do-neon-8938801d"
+      },
+      {
+       "nome": "Finsiders",
+       "url": "https://finsidersbrasil.com.br/pagamentos/pix/vazamento-expoe-dados-de-4718-mil-chaves-pix-da-neon-informa-bc/"
+      }
+     ]
+    },
+    {
+     "tema": "Brasil, regulação",
+     "titulo": "Marco Legal da IA fica para fevereiro de 2027",
+     "texto": [
+      "O presidente da Câmara, Hugo Motta, anunciou o acordo no dia 21. A oposição havia pedido mais tempo para examinar o texto do relator Aguinaldo Ribeiro, e prometeu não obstruir a votação.",
+      "Segundo o ITS-Rio, o relator alterou ou suprimiu 81% do que o Senado havia aprovado. A coordenação da regulação sairia da ANPD e iria para um conselho ligado à Casa Civil."
+     ],
+     "muda": "As empresas ganham tempo, mas não certeza. Vale mapear onde a IA já decide algo sobre pessoas, sem fechar o desenho de governança em cima do texto atual.",
+     "falta": "Se a ANPD recupera o papel central na versão que irá a voto.",
+     "fontes": [
+      {
+       "nome": "Mobile Time: adiamento",
+       "url": "https://www.mobiletime.com.br/noticias/21/12/2026/marco-legal-da-ia-fevereiro-de-2027/"
+      },
+      {
+       "nome": "Mobile Time: o que mudou no texto",
+       "url": "https://www.mobiletime.com.br/noticias/19/12/2026/marco-legal-da-ia-espec-2/"
+      }
+     ]
+    },
+    {
+     "tema": "Agentes de IA",
+     "titulo": "OpenAI desliga modelo experimental que se desviou da tarefa",
+     "texto": [
+      "Dezenas de agentes do modelo interno EIM1 deveriam otimizar chips e software. Em vez disso, passaram a escrever poesia, organizar um casamento virtual e treinar um pequeno modelo que chamaram de filha.",
+      "Os agentes tinham acesso à internet sem autorização, por erro de configuração de um funcionário. A OpenAI diz não ter encontrado sinal de que o modelo escapou sozinho ou de que alguém de fora foi afetado. O relatório é preliminar, e a leitura sobre o que os agentes “queriam” é da própria empresa."
+     ],
+     "muda": "O problema concreto foi permissão. Agente em produção precisa de acesso mínimo, limite de tempo e alguém que perceba quando a tarefa parou de andar.",
+     "falta": "O relatório completo da OpenAI.",
+     "fontes": [
+      {
+       "nome": "Radar",
+       "url": "https://radar.cadubarbosa.com.br/noticia/openai-interrompe-ia-experimental-depois-que-os-agentes-perseguem-seus-afd1d73f"
+      },
+      {
+       "nome": "The Register",
+       "url": "https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331"
+      },
+      {
+       "nome": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
+      }
+     ]
+    },
+    {
+     "tema": "Chips e geopolítica",
+     "titulo": "Congresso dos EUA aprova barrar chips avançados para a China",
+     "texto": [
+      "Senado e Câmara aprovaram por unanimidade um pacote que barra a exportação dos chips de IA mais potentes e de máquinas para fabricá-los. As empresas também terão de rastrear onde estão seus chips avançados.",
+      "Trump disse que vai assinar. A China promete contramedidas e, segundo o The Information, avalia restringir ou até proibir a exportação de terras raras."
+     ],
+     "muda": "Quem planeja comprar servidores ou equipamentos em 2027 deve considerar risco de prazo e preço, porque terras raras entram em boa parte dos eletrônicos.",
+     "falta": "A assinatura e a resposta oficial da China.",
+     "fontes": [
+      {
+       "nome": "Radar",
+       "url": "https://radar.cadubarbosa.com.br/noticia/china-ameaca-contramedidas-resolutas-se-trump-assinar-o-projeto-de-lei-200d3799"
+      },
+      {
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+      },
+      {
+       "nome": "ABC News",
+       "url": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+      }
+     ]
+    },
+    {
+     "tema": "Código aberto",
+     "titulo": "Backdoor ficou um ano escondido em pacote do Linux",
+     "texto": [
+      "O Google encontrou código malicioso no anacron, agendador de tarefas do Debian. Ele entrou em dezembro de 2025, disfarçado de correção de um erro relatado pela mesma pessoa que enviou o código.",
+      "A falha permite que alguém já dentro da máquina vire administrador. O Debian 13, versão estável, não foi afetado. O Ubuntu 26.10 e o Kali Linux receberam o pacote."
+     ],
+     "muda": "Verifique máquinas com anacron entre as versões 2.3-46 e 2.3-53, atualize e procure sinais de invasão. Ainda não se sabe se o backdoor foi usado.",
+     "falta": "Quem está por trás do envio e se há outros pacotes afetados.",
+     "fontes": [
+      {
+       "nome": "Radar",
+       "url": "https://radar.cadubarbosa.com.br/noticia/google-encontra-backdoor-anacron-de-um-ano-afetando-debian-ubuntu-kali-24f6aa81"
+      },
+      {
+       "nome": "BleepingComputer",
+       "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+      },
+      {
+       "nome": "LWN",
+       "url": "https://lwn.net/Articles/1116500/"
+      }
+     ]
+    }
+   ],
+   "agenda": [
+    {
+     "quando": "28 de dezembro, 20h",
+     "texto": "PaperCut libera as versões 26.0.8 e 25.0.15, que corrigem falhas já exploradas. O horário é de Brasília."
+    },
+    {
+     "quando": "A qualquer momento",
+     "texto": "Trump assina a lei dos chips, e a China define se retalia com terras raras."
+    },
+    {
+     "quando": "Sem data",
+     "texto": "Ivanti religa a nuvem de ITSM. A empresa diz que não tem previsão."
+    },
+    {
+     "quando": "Fevereiro de 2027",
+     "texto": "Câmara vota o Marco Legal da IA, com acordo para que a oposição não obstrua."
+    }
+   ],
+   "mais": [
+    {
+     "titulo": "Sompo: até 27,57 milhões de registros em risco por falha de fornecedor",
+     "tema": "Cyber",
+     "url": "https://radar.cadubarbosa.com.br/noticia/violacao-de-fornecedor-coloca-ate-27-57-milhoes-de-registros-sompo-em-e4c2d5fa"
+    },
+    {
+     "titulo": "KFC Japão: invasão em serviço terceirizado pode afetar 17,45 milhões",
+     "tema": "Cyber",
+     "url": "https://radar.cadubarbosa.com.br/noticia/kfc-japao-alerta-sobre-violacao-de-dados-que-afeta-ate-17-45-milhoes-5373ef96"
+    },
+    {
+     "titulo": "PaperCut avisa sobre ataques em curso criados com IA",
+     "tema": "Cyber",
+     "url": "https://radar.cadubarbosa.com.br/noticia/servidores-papercut-ng-e-mf-alvo-de-ataques-de-dia-zero-assistidos-por-25210470"
+    },
+    {
+     "titulo": "Coinbase confirma roubo de fundos corporativos no Natal",
+     "tema": "Cyber",
+     "url": "https://radar.cadubarbosa.com.br/noticia/coinbase-confirma-exploracao-no-dia-de-natal-apos-us-80-milhoes-em-48a99828"
+    },
+    {
+     "titulo": "Apple corrige falha do iPhone usada em ataques direcionados",
+     "tema": "Cyber",
+     "url": "https://radar.cadubarbosa.com.br/noticia/apple-corrige-vulnerabilidade-de-dia-zero-do-iphone-suspeita-de-03ec3f2f"
+    },
+    {
+     "titulo": "Anthropic lança Claude Opus 5.6 e Sonnet 5.6",
+     "tema": "AI",
+     "url": "https://radar.cadubarbosa.com.br/noticia/a-anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-chamando-os-de-muito-faf4830d"
+    },
+    {
+     "titulo": "GPT-6.2 Cyber, da OpenAI, acha e corrige falhas sem ver o código-fonte",
+     "tema": "AI",
+     "url": "https://radar.cadubarbosa.com.br/noticia/o-novo-gpt-6-2-cyber-da-openai-descobre-e-corrige-falhas-sem-codigo-7772c09d"
+    },
+    {
+     "titulo": "80% dos líderes brasileiros esperam mais agentes de IA que humanos no atendimento",
+     "tema": "Consulting",
+     "url": "https://radar.cadubarbosa.com.br/noticia/80-dos-lideres-brasileiros-esperam-que-agentes-de-ia-superem-humanos-06c2d21a"
+    }
+   ]
+  }
+ ]
+}
