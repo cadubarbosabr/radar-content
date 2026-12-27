@@ -2,6 +2,16 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 27/12/2026
+
+### Notícias repetidas (`coletor/`)
+- Antes de publicar, o coletor compara o título já traduzido com os dos últimos 4 dias. Se a história já saiu por outro veículo, a vaga passa para a próxima notícia.
+- Nomes e números pesam mais que palavras comuns. Desdobramentos oficiais, como um alerta da CISA ou uma prisão, continuam saindo.
+- Cada notícia barrada aparece na coleta como "REPETIDA".
+
+### Entrega automática (repositório `radar-scheduler`)
+- Os instaladores chegam ao site pelo GitHub Actions, por SSH, sem comandos no computador do dono. O workflow confere a identidade do servidor, o commit e o SHA-256 do arquivo.
+
 ## 26/12/2026
 
 ### Tradução e fontes brasileiras (`coletor/`)
@@ -51,8 +61,7 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 - **"Na prática":** substitui a chamada de "Insight". O bloco só aparece quando há texto específico da notícia.
 
 ## Pendências
-- Confirmar uma coleta iniciada pela agenda nos horários novos e a tradução das notícias que ela publicar.
+- Acompanhar o atraso do GitHub: a primeira coleta das 20h07 rodou às 23h28.
 - Definir quem escreve o "Na prática", já que o Gemini não será usado.
 - Encontrar uma fonte dedicada a IAM. GoodNews tem regra, mas nenhuma notícia passou nela nos testes.
 - Trocar os links antigos do RSS pelos endereços novos.
-- Reenviar o `sitemap.xml` no Google Search Console.
