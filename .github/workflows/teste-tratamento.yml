@@ -1,0 +1,31 @@
+name: TESTE | Tratamento de rascunhos no GitHub
+
+# Só para testar no branch: trata notícias de amostra e mostra o resultado. Não publica nada nem acessa o servidor.
+on:
+  push:
+    branches: [claude/radar-revisor]
+    paths: ['.github/workflows/teste-tratamento.yml', 'harness/rascunho/tratar.py']
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  tratar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install -g @github/copilot && copilot --version
+      - run: python3 harness/rascunho/amostra.py /tmp/P d774076d c307ea50 f190c61e 99862189
+      - name: Tratar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEM_RECENTES: '1'
+        run: |
+          set -o pipefail
+          python3 harness/rascunho/tratar.py /tmp/P /tmp/t.json | tee -a "$GITHUB_STEP_SUMMARY"
+          cat /tmp/t.json
+          python3 harness/rascunho/validar.py /tmp/t.json /tmp/P
