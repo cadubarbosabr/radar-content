@@ -26,8 +26,15 @@ N=$(php "$T/publicar.php" "$SITE" "$T/tratamento.json" "$BK") || desfazer "não 
 indice || desfazer "o índice de notícias não pôde ser refeito."
 sleep "${ESPERA:-2}"
 abre() { for _ in 1 2 3; do c=$(curl -sL -m 25 -o /dev/null -w '%{http_code}' "$1"); [ "$c" = 200 ] && return 0; sleep "${ESPERA:-2}"; done; return 1; }
+# A página precisa abrir e mostrar exatamente o título, o fato e o "Na prática" aprovados
+confere() { php -r '
+  $r = array_column(json_decode(file_get_contents($argv[1]), true), null, "id")[$argv[2]];
+  $n = static fn(string $t): string => trim(preg_replace("/\\s+/u", " ", html_entity_decode(strip_tags($t), ENT_QUOTES | ENT_HTML5, "UTF-8")));
+  $p = $n(stream_get_contents(STDIN));
+  foreach (["titulo", "fato", "pratica"] as $c) if ($r[$c] !== "" && !str_contains($p, $n($r[$c]))) exit(1);' "$T/tratamento.json" "$1"; }
 for i in $(php -r 'foreach (json_decode(file_get_contents($argv[1]), true) as $r) if ($r["acao"] === "publicar") echo $r["id"], "\n";' "$T/tratamento.json"); do
   abre "$URL/noticia/x-$i?r=$RANDOM" || desfazer "a notícia $i respondeu $c."
+  curl -sL -m 25 "$URL/noticia/x-$i?r=$RANDOM" | confere "$i" || desfazer "a página da notícia $i não mostra o texto aprovado."
 done
 abre "$URL/?r=$RANDOM" || desfazer "a página inicial respondeu $c."
 echo "Backup: $BK"

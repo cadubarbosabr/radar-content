@@ -18,5 +18,6 @@ grep -E '^(PRONTO|PAROU|ERRO|Backup|RASCUNHO \[|REPETIDA|ADIADO|Coleta paralela)
 if [ -n "$P" ] && grep -q '^RASCUNHO:' "$L"; then
   mkdir -p "$P"; rm -f "$P"/20*.md
   sed -n 's/^RASCUNHO://p' "$L" | base64 -d | tar xzf - -C "$P" --no-same-owner --wildcards '20*.md'
+  sed -n 's/^NOAR://p' "$L" > "$P/no-ar.txt"
 fi
 [[ $X == *success* ]]

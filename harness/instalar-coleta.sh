@@ -14,5 +14,8 @@ fi
 cd "$RAS" 2>/dev/null || { echo "PRONTO: 0 rascunhos."; exit 0; }
 L=$(ls 20*.md 2>/dev/null | sort -r | head -15)
 [ -n "$L" ] && printf '%s\n' "$L" | tar czf - -T - | base64 -w 120 | sed 's/^/RASCUNHO:/'
+# Títulos no ar nos últimos 5 dias, para barrar repetição
+D=$(date -d '5 days ago' +%F)
+for f in "$SITE"/posts/20*.md; do b=$(basename "$f"); [[ "${b:0:10}" < "$D" ]] || sed -nE '1,12s/^title: "(.*)"[[:space:]]*$/NOAR:\1/p' "$f"; done
 echo "PRONTO: $(ls 20*.md 2>/dev/null | wc -l) rascunhos."
 exit 0
