@@ -18,9 +18,10 @@ VAZIO = {'titulo': '', 'fato': '', 'pratica': '', 'evidencias': [], 'alerta': ''
 PEDIDO = '''Você é o editor do Radar, portal brasileiro de tecnologia. Trate os rascunhos abaixo seguindo o manual.
 
 Responda SOMENTE com uma lista JSON, sem comentário e sem usar nenhuma ferramenta. Um objeto por rascunho, com todos estes campos:
-{"id","acao","motivo","titulo","fato","pratica","evidencias","alerta"}
+{"id","acao","motivo","repete","titulo","fato","pratica","evidencias","alerta"}
 - acao: "publicar" ou "descartar". Descarte o que for fraco (tutorial, promoção, lista de recomendação, opinião, resumo de resumo), o que não disser o que aconteceu e o que repetir uma notícia da lista NO AR ou outro rascunho, mesmo por outro veículo. Em "motivo", diga por quê em uma frase e deixe os outros textos vazios.
-- titulo: até 80 caracteres, português do Brasil, verbo no presente, quem fez o quê. Quem nunca ouviu falar do assunto precisa entender: em vez de nome, sigla ou palavra desconhecida, diga o que é (exemplo: "Gíria para quem perde o emprego para a IA é a palavra do ano no Japão").
+- repete: só quando descartar por repetição, o título repetido, copiado letra por letra da lista NO AR ou de outro RASCUNHO. Sem título para copiar, não é repetição. Nos outros casos, "".
+- titulo: até 80 caracteres, português do Brasil, verbo no presente, quem fez o quê. Quem nunca ouviu falar do assunto precisa entender: em vez de nome, sigla ou palavra desconhecida, diga o que é.
 - fato: de 1 a 3 frases, até 400 caracteres, sem repetir o título.
 - pratica: uma ou duas frases, até 250 caracteres, específicas desta notícia. Se servir para outra, ou se FONTE estiver vazia, deixe "".
 - evidencias: de 2 a 4 trechos copiados letra por letra da FONTE, no idioma dela, com 25 a 150 caracteres cada, que provem os números e nomes usados. FONTE vazia: [].
@@ -60,7 +61,7 @@ def pergunta(texto):
 def arruma(r):
     """Completa campos ausentes; texto errado fica para o validador barrar."""
     if not isinstance(r, dict): return None
-    s = {k: r.get(k) if isinstance(r.get(k), str) else '' for k in ('id', 'acao', 'motivo', 'titulo', 'fato', 'pratica', 'alerta')}
+    s = {k: r.get(k) if isinstance(r.get(k), str) else '' for k in ('id', 'acao', 'motivo', 'repete', 'titulo', 'fato', 'pratica', 'alerta')}
     s = {k: re.sub(r'\s+', ' ', v).strip() for k, v in s.items()}
     e = r.get('evidencias')
     s['evidencias'] = [x for x in e if isinstance(x, str)] if isinstance(e, list) else []
@@ -69,6 +70,12 @@ def arruma(r):
     return s | VAZIO if s['acao'] == 'descartar' else s
 
 def confere(r):
+    # Repetição só vale se o título apontado existir mesmo no ar ou em outro rascunho
+    velho = r.pop('repete', '')
+    if r['acao'] == 'descartar' and (velho or re.search(r'repet|repit|duplicad|já (está|foi|saiu|public)|mesm[ao] (notícia|história)', r['motivo'], re.I)):
+        if velho not in publicados and velho not in [nome(i) for i in md if i != r['id']]:
+            return ['descartada como repetida, mas o título em "repete" não existe na lista NO AR nem em outro rascunho; se não for repetida, trate e publique']
+        if velho not in r['motivo']: r['motivo'] += f' Título repetido: {velho}'
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f: json.dump([r], f)
     p = subprocess.run([sys.executable, VALIDADOR, f.name, PASTA], capture_output=True, text=True)
     os.unlink(f.name)
@@ -94,7 +101,9 @@ if not arqs: sys.exit('PAROU: não há rascunhos na pasta.')
 md = {i: open(p, encoding='utf-8').read() for i, p in arqs.items()}
 with ThreadPoolExecutor(6) as ex: fonte = dict(zip(md, ex.map(le_fonte, md.values())))
 manual = open(os.path.join(AQUI, '..', 'MANUAL.md'), encoding='utf-8').read()
-cabeca = PEDIDO + '\n=== MANUAL ===\n' + manual + '\n=== NO AR ===\n' + '\n'.join(no_ar())
+nome = lambda i: re.search(r'^title: "(.*)"', md[i], re.M)[1]
+publicados = no_ar()
+cabeca = PEDIDO + '\n=== MANUAL ===\n' + manual + '\n=== NO AR ===\n' + '\n'.join(publicados)
 def bloco(i): return f"\n=== RASCUNHO {i} ===\n{md[i].split(chr(10) + '### ', 1)[-1].split(chr(10) + '---', 1)[0]}\n=== FONTE {i} ===\n{fonte[i]}\n"
 
 def em_lote(inicio, blocos):
@@ -135,7 +144,6 @@ for i in list(faltam):
         prontos[i] = {'id': i, 'acao': 'descartar', 'motivo': f'Não passou no validador em {VALE_HORAS} horas.'} | VAZIO; del faltam[i]
 
 json.dump(list(prontos.values()), open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-nome = lambda i: re.search(r'^title: "(.*)"', md[i], re.M)[1]
 print('Fontes lidas:', sum(map(bool, fonte.values())), 'de', len(fonte), file=sys.stderr)
 print(f'## Radar: {sum(r["acao"] == "publicar" for r in prontos.values())} para publicar, {sum(r["acao"] != "publicar" for r in prontos.values())} separadas, {len(faltam)} em espera\n')
 for i, r in prontos.items():
