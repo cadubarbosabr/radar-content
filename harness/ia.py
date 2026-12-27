@@ -33,6 +33,11 @@ def pagina(u):
         if m and len(regras.texto(m[0])) > 1200: return cod, regras.texto(m[0])
     return cod, regras.texto(b)
 
+def sem_copia(ev, base):
+    """Verdadeiro se o trecho não está na base. Compara só letras e números: aspas e espaços variam na cópia."""
+    so = lambda t: re.sub(r'[^\w]+|_', '', regras.raso(t))
+    return len(ev) < 25 or so(ev) not in so(base)
+
 def numeros_soltos(novo, base):
     """Números do texto novo que não aparecem na base."""
     return sorted(regras.numeros(novo) - regras.numeros(base))

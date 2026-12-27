@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-from ia import FALHAS, LIMITE, limpa, numeros_soltos, pergunta, regras
+from ia import FALHAS, LIMITE, limpa, numeros_soltos, pergunta, regras, sem_copia
 
 DIAS = 7
 FONTES = {
@@ -26,7 +26,7 @@ Responda SOMENTE com uma lista JSON, sem usar nenhuma ferramenta. Lista vazia se
 {"fornecedor","data","tipo","produto","titulo","texto","fonte","evidencia","acao","prazo"}
 - fornecedor: o id que aparece na FONTE. data: dia do anúncio que está na FONTE, AAAA-MM-DD, de @INICIO@ a @HOJE@.
 - tipo: modelo, recurso, acesso (acesso e preço) ou fim (encerramento).
-- titulo: até 80 caracteres. texto: até 280, dizendo o que muda e para quem.
+- titulo: até 80 caracteres. texto: até 280, dizendo o que muda e para quem. Explique em poucas palavras o produto que o leitor pode não conhecer.
 - fonte: um endereço copiado da linha FONTE ou LINK do próprio trecho.
 - evidencia: de 25 a 200 caracteres copiados letra por letra da FONTE, no idioma dela, que provem a mudança.
 - acao: até 160 caracteres, só se o leitor precisa agir e a FONTE sustenta; senão "". prazo: data futura exata dada pela FONTE, AAAA-MM-DD; senão "".
@@ -51,7 +51,7 @@ def trecho(forn, u):
             try: d = parsedate_to_datetime(campo('pubDate').replace(' Z', ' +0000')).date()
             except (ValueError, TypeError): continue
             t, r = campo('title'), campo('description')[:700]
-            if d >= inicio and IA.search(t + ' ' + r): out.append(f'{d} {t}\nLINK {campo("link")}\n{r}')
+            if d >= inicio and IA.search(t + ' ' + r): out.append(f'{d} {t}\nLINK {campo("link").replace('//blog.github.com/', '//github.blog/')}\n{r}')
         return '\n'.join(out)[:14000]
     t = re.sub(r'\s+', ' ', b) if u.endswith(('.md', '.txt')) else regras.texto((re.search(r'<main\b.*</main>', b, re.S) or [b])[0])
     # Começa na primeira data do período que aparecer na página
@@ -87,11 +87,15 @@ def confere(m):
     f, e = m.get('fornecedor'), []
     if f not in corpus: return ['fornecedor desconhecido']
     ev = m.get('evidencia', '')
-    if len(ev) < 25 or regras.raso(ev) not in regras.raso(corpus[f]): e.append('evidencia não é cópia exata da FONTE')
+    if sem_copia(ev, corpus[f]): e.append('evidencia não é cópia exata da FONTE')
     if m.get('fonte', '').removesuffix('.md.txt') not in links[f]: e.append('fonte não é um dos endereços dados')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', m.get('data', '')) or not inicio.isoformat() <= m['data'] <= hoje.isoformat(): e.append('data fora do período')
     s = numeros_soltos(' '.join(m.get(k, '') for k in ('titulo', 'texto', 'acao')), corpus[f])
     if s: e.append(f'número que não está na FONTE: {s}')
+    # Mesmo nome com versão, mesmo fornecedor, datas próximas: é a mesma novidade
+    nomes = lambda x: {n.lower() for n in re.findall(r'[A-Z][\w.-]*(?: [A-Z][\w.-]*)*[ -]?v?\d+(?:\.\d+)*', x)}
+    for a in recentes[f]:
+        if len(a['data']) == 10 and len(m.get('data', '')) == 10 and re.fullmatch(r'[\d-]+', m['data']) and abs((date.fromisoformat(a['data']) - date.fromisoformat(m['data'])).days) <= 4 and nomes(m.get('titulo', '') + '. ' + m.get('produto', '')) & nomes(a['titulo'] + '. ' + a['produto']): e.append(f'já está no catálogo: {a["titulo"]}'); break
     if re.search(r'[—–<>"]', m.get('titulo', '') + m.get('texto', '') + m.get('acao', '')): e.append('travessão, aspas duplas ou HTML')
     return e or valida([final(m)])
 def final(m):
