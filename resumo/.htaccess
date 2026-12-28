@@ -1,0 +1,8 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # /resumo/2026-12-26 e /resumo/sitemap.xml
+    RewriteRule ^(\d{4}-\d\d-\d\d)/?$ index.php?v=$1 [L]
+    RewriteRule ^sitemap\.xml$ index.php?v=sitemap [L]
+</IfModule>

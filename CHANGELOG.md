@@ -4,6 +4,14 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ## 27/12/2026
 
+### Tratamento antes de publicar (`harness/rascunho/`)
+- A coleta deixou de publicar sozinha: cria rascunhos no servidor, fora da área pública.
+- Produtos de IA e Resumo da Semana também passaram para o GitHub. O Resumo só vai ao ar com o comentário "publicar" do dono na issue da edição.
+- Corrigido: novidades de produtos gravadas no mesmo dia da instalação não apareciam no site.
+- Tudo roda no GitHub Actions às 8h07 e 20h07, com o Copilot; o Claude saiu da rotina. Uma segunda leitura confere cada afirmação com a fonte.
+- Cada rascunho é comparado com a matéria original, reescrito e validado antes de ir ao ar. Fraco ou repetido é separado, sem ser apagado.
+- Se a página de uma notícia nova não abrir, a publicação é desfeita e os rascunhos voltam para a fila.
+
 ### Harness do Radar (`harness/`)
 - **Manual:** regras editoriais e limites, iguais para todas as tarefas.
 - **Prova:** 24 casos com erros já corrigidos. Mudança no coletor precisa passar nela.
