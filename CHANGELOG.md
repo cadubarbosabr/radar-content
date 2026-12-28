@@ -2,6 +2,13 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 28/12/2026
+
+### Só publica com a fonte lida (`harness/rascunho/`)
+- Notícia cuja matéria original não pôde ser lida fica em espera e é tentada de novo a cada execução. Depois de 36 horas, é separada, sem ser apagada.
+- O validador também barra: sem fonte lida, nada vai ao ar.
+- A fila passou de 10 para 20 rascunhos, para os que esperam não travarem a coleta.
+
 ## 27/12/2026
 
 ### Tratamento antes de publicar (`harness/rascunho/`)

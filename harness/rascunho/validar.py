@@ -24,7 +24,9 @@ def confere(r, rascunhos):
         return ([] if len(r['motivo']) >= 15 else ['falta dizer por que foi descartada']), 'separada'
     if r['acao'] != 'publicar': return [f'ação desconhecida: {r["acao"]}'], ''
     if not r['titulo'] or not r['fato']: return ['título e fato são obrigatórios: nada sai sem tratamento'], ''
-    return regras.confere({k: r[k] for k in regras.CAMPOS})
+    erros, nota = regras.confere({k: r[k] for k in regras.CAMPOS})
+    if nota != 'fonte lida': erros.append('a matéria original não foi lida: o rascunho espera')
+    return erros, nota
 
 def principal():
     itens, rascunhos = json.load(open(sys.argv[1], encoding='utf-8')), le_rascunhos(sys.argv[2])

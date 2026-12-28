@@ -13,7 +13,7 @@ import validar as regras
 
 PASTA, SAIDA = sys.argv[1:3]
 VALIDADOR = os.path.join(AQUI, 'validar.py')
-VALE_HORAS = 36  # rascunho que não passa no validador nesse prazo é separado, para não travar a fila
+VALE_HORAS = 36  # rascunho sem fonte lida ou que não passa no validador nesse prazo é separado, para não travar a fila
 VAZIO = {'titulo': '', 'fato': '', 'pratica': '', 'evidencias': [], 'alerta': ''}
 PEDIDO = '''Você é o editor do Radar, portal brasileiro de tecnologia. Trate os rascunhos abaixo seguindo o manual.
 
@@ -23,9 +23,8 @@ Responda SOMENTE com uma lista JSON, sem comentário e sem usar nenhuma ferramen
 - repete: só quando descartar por repetição, o título repetido, copiado letra por letra da lista NO AR ou de outro RASCUNHO. Sem título para copiar, não é repetição. Nos outros casos, "".
 - titulo: até 80 caracteres, português do Brasil, verbo no presente, quem fez o quê. Quem nunca ouviu falar do assunto precisa entender: em vez de nome, sigla ou palavra desconhecida, diga o que é.
 - fato: de 1 a 3 frases, até 400 caracteres, sem repetir o título.
-- pratica: uma ou duas frases, até 250 caracteres, específicas desta notícia. Se servir para outra, ou se FONTE estiver vazia, deixe "".
-- evidencias: de 2 a 4 trechos copiados letra por letra da FONTE, no idioma dela, com 25 a 150 caracteres cada, que provem os números e nomes usados. FONTE vazia: [].
-- FONTE vazia não é motivo para descartar: reescreva em bom português só com o que o RASCUNHO diz.
+- pratica: uma ou duas frases, até 250 caracteres, específicas desta notícia. Se servir para outra, deixe "".
+- evidencias: de 2 a 4 trechos copiados letra por letra da FONTE, no idioma dela, com 25 a 150 caracteres cada, que provem os números e nomes usados.
 - A data da matéria não é a data do fato. Só diga quando algo aconteceu se a FONTE disser.
 - Alegação de empresa é atribuída a ela ("segundo a empresa"). Escreva por extenso: 1% a 2%, e não 1~2%.
 - pratica não começa com "Na prática": o site já mostra esse título.
@@ -38,7 +37,7 @@ Responda SOMENTE com uma lista JSON, sem comentário e sem usar nenhuma ferramen
 REVISAO = '''Você é o revisor do Radar. Outra pessoa escreveu os textos abaixo. Procure erro, não elogie.
 
 Responda SOMENTE com uma lista JSON, sem usar nenhuma ferramenta: [{"id","problemas":["..."]}], um objeto por texto. Sem problema: lista vazia.
-Confira cada afirmação do TEXTO com a FONTE; se a FONTE estiver vazia, com o RASCUNHO. É problema:
+Confira cada afirmação do TEXTO com a FONTE. É problema:
 - afirmação, data, número, causa ou autoria que a FONTE não sustenta, ou que muda o sentido dela;
 - data da matéria usada como data do fato; alegação de empresa ou suspeita apresentada como certeza;
 - ressalva da FONTE perdida ("alguns sistemas" virou "sistemas"); título que um leitor leigo não entende;
@@ -114,7 +113,9 @@ def em_lote(inicio, blocos):
         ids.append(i); corpo += b
     return corpo, ids
 
-prontos, faltam, avisos = {}, {i: '' for i in md}, []
+# Sem a matéria original não há como conferir: o rascunho nem vai ao modelo e espera a próxima execução
+sem_fonte = [i for i in md if not fonte[i]]
+prontos, faltam, avisos = {}, {i: '' for i in md if fonte[i]}, []
 def recusa(r, quem, erros):
     faltam[r['id']] = f"\n=== CORRIJA {r['id']} ===\nSua versão: {json.dumps(r, ensure_ascii=False)}\nO {quem} recusou: {'; '.join(erros)}\n"
 for volta in range(5):
@@ -139,15 +140,18 @@ for volta in range(5):
             else: prontos[i] = certos[i]; del faltam[i]
     except (RuntimeError, ValueError, TypeError, subprocess.TimeoutExpired) as e:
         avisos.append(f'tentativa {volta + 1}: {str(e)[:300]}')
-for i in list(faltam):
+for i in [*faltam, *sem_fonte]:
     if time.time() - os.path.getmtime(arqs[i]) > VALE_HORAS * 3600:
-        prontos[i] = {'id': i, 'acao': 'descartar', 'motivo': f'Não passou no validador em {VALE_HORAS} horas.'} | VAZIO; del faltam[i]
+        prontos[i] = {'id': i, 'acao': 'descartar', 'motivo': f'A matéria original não pôde ser lida em {VALE_HORAS} horas.' if i in sem_fonte else f'Não passou no validador em {VALE_HORAS} horas.'} | VAZIO
+        faltam.pop(i, None)
+sem_fonte = [i for i in sem_fonte if i not in prontos]
 
 json.dump(list(prontos.values()), open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('Fontes lidas:', sum(map(bool, fonte.values())), 'de', len(fonte), file=sys.stderr)
-print(f'## Radar: {sum(r["acao"] == "publicar" for r in prontos.values())} para publicar, {sum(r["acao"] != "publicar" for r in prontos.values())} separadas, {len(faltam)} em espera\n')
+print(f'## Radar: {sum(r["acao"] == "publicar" for r in prontos.values())} para publicar, {sum(r["acao"] != "publicar" for r in prontos.values())} separadas, {len(faltam) + len(sem_fonte)} em espera\n')
 for i, r in prontos.items():
-    print(f'- **{r["titulo"]}**' + ('' if fonte[i] else ' (fonte bloqueada)') + (f' — {r["alerta"]}' if r['alerta'] else '') if r['acao'] == 'publicar' else f'- Separada: {nome(i)}. {r["motivo"]}')
+    print(f'- **{r["titulo"]}**' + (f' — {r["alerta"]}' if r['alerta'] else '') if r['acao'] == 'publicar' else f'- Separada: {nome(i)}. {r["motivo"]}')
 for i, a in faltam.items(): print(f'- Em espera: {nome(i)}. ' + (a.split(' recusou: ')[-1].strip() if a else 'Sem resposta do modelo.'))
+for i in sem_fonte: print(f'- Em espera: {nome(i)}. A matéria original não pôde ser lida.')
 for a in avisos: print(f'- Aviso: {a}')
-if not prontos: sys.exit(3)
+if not prontos and faltam: sys.exit(3)  # só rascunho sem fonte não é falha: a lista sai vazia
