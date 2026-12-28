@@ -4,6 +4,10 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ## 28/12/2026
 
+### Relógio na Hostinger (`relogio/`)
+- O cron da Hostinger passa a poder acionar as rotinas, sem depender do Claude nem do agendador do GitHub. Só funciona depois da chave e da tarefa cron, criadas pelo dono.
+- A coleta da manhã passou das 8h05 para as 7h.
+
 ### Só publica com a fonte lida (`harness/rascunho/`)
 - Notícia cuja matéria original não pôde ser lida fica em espera e é tentada de novo a cada execução. Depois de 36 horas, é separada, sem ser apagada.
 - O validador também barra: sem fonte lida, nada vai ao ar.
