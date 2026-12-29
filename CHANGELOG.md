@@ -2,7 +2,34 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 29/12/2026
+
+### Rascunho em espera não bloqueia mais a notícia (`coletor/corrigir-espera.php`)
+- Só notícia no ar barra repetição. Se a mesma história chegar de outro site, ela entra no lugar do rascunho em espera, que é separado sem ser apagado.
+- Não há troca quando a versão nova é do mesmo site ou vem do Google Notícias, do Techmeme ou da Bloomberg, que bloqueiam a leitura.
+- A prova passou de 24 para 31 casos e agora roda no servidor antes de o coletor ser trocado.
+- A notícia do SSD no Windows 11, barrada por engano em 29/12, foi liberada para a coleta seguinte.
+
+## 28/12/2026
+
+### Relógio na Hostinger (`relogio/`)
+- O cron da Hostinger passa a poder acionar as rotinas, sem depender do Claude nem do agendador do GitHub. Só funciona depois da chave e da tarefa cron, criadas pelo dono.
+- A coleta da manhã passou das 8h05 para as 7h.
+
+### Só publica com a fonte lida (`harness/rascunho/`)
+- Notícia cuja matéria original não pôde ser lida fica em espera e é tentada de novo a cada execução. Depois de 36 horas, é separada, sem ser apagada.
+- O validador também barra: sem fonte lida, nada vai ao ar.
+- A fila passou de 10 para 20 rascunhos, para os que esperam não travarem a coleta.
+
 ## 27/12/2026
+
+### Tratamento antes de publicar (`harness/rascunho/`)
+- A coleta deixou de publicar sozinha: cria rascunhos no servidor, fora da área pública.
+- Produtos de IA e Resumo da Semana também passaram para o GitHub. O Resumo só vai ao ar com o comentário "publicar" do dono na issue da edição.
+- Corrigido: novidades de produtos gravadas no mesmo dia da instalação não apareciam no site.
+- Tudo roda no GitHub Actions às 8h07 e 20h07, com o Copilot; o Claude saiu da rotina. Uma segunda leitura confere cada afirmação com a fonte.
+- Cada rascunho é comparado com a matéria original, reescrito e validado antes de ir ao ar. Fraco ou repetido é separado, sem ser apagado.
+- Se a página de uma notícia nova não abrir, a publicação é desfeita e os rascunhos voltam para a fila.
 
 ### Harness do Radar (`harness/`)
 - **Manual:** regras editoriais e limites, iguais para todas as tarefas.
