@@ -26,5 +26,68 @@
     "ate": "pascoa",
     "arte": "pascoa",
     "texto": "Feliz Páscoa"
+  },
+  {
+    "nome": "Dia das Mães",
+    "de": "second sunday of may -1 day",
+    "ate": "second sunday of may",
+    "arte": "dia-das-maes",
+    "texto": "Feliz Dia das Mães"
+  },
+  {
+    "nome": "Dia dos Namorados",
+    "de": "06-11",
+    "ate": "06-12",
+    "arte": "dia-dos-namorados",
+    "texto": "Feliz Dia dos Namorados"
+  },
+  {
+    "nome": "São João",
+    "de": "06-23",
+    "ate": "06-24",
+    "arte": "sao-joao",
+    "texto": "Viva São João"
+  },
+  {
+    "nome": "Dia dos Pais",
+    "de": "second sunday of august -1 day",
+    "ate": "second sunday of august",
+    "arte": "dia-dos-pais",
+    "texto": "Feliz Dia dos Pais"
+  },
+  {
+    "nome": "Independência",
+    "de": "09-07",
+    "ate": "09-07",
+    "arte": "independencia",
+    "texto": "Independência do Brasil"
+  },
+  {
+    "nome": "Dia do Programador",
+    "de": "dia-256",
+    "ate": "dia-256",
+    "arte": "dia-do-programador",
+    "texto": "Dia do Programador, o 256º dia do ano"
+  },
+  {
+    "nome": "Dia das Crianças",
+    "de": "10-11",
+    "ate": "10-12",
+    "arte": "dia-das-criancas",
+    "texto": "Feliz Dia das Crianças"
+  },
+  {
+    "nome": "Consciência Negra",
+    "de": "11-20",
+    "ate": "11-20",
+    "arte": "consciencia-negra",
+    "texto": "Dia da Consciência Negra"
+  },
+  {
+    "nome": "Natal",
+    "de": "12-20",
+    "ate": "12-26",
+    "arte": "natal",
+    "texto": "Feliz Natal"
   }
 ]

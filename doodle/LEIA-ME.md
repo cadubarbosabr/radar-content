@@ -12,7 +12,7 @@ O topo da página inicial ganha uma arte comemorativa conforme a data, no horár
 {"nome": "Páscoa", "de": "pascoa-2", "ate": "pascoa", "arte": "pascoa", "texto": "Feliz Páscoa"}
 ```
 
-- `de` e `ate` aceitam `12-29` (mês-dia), `pascoa-47` (dias antes ou depois da Páscoa) ou `second sunday of may`. Os dois dias entram no período, que pode virar o ano.
+- `de` e `ate` aceitam `12-29` (mês-dia), `pascoa-47` (dias antes ou depois da Páscoa), `dia-256` (do ano) ou `second sunday of may -1 day`. Os dois dias entram no período, que pode virar o ano.
 - `texto` é lido por leitores de tela. `{ANO}`, no texto ou na arte, vira o ano da data final.
 - Se dois períodos coincidirem, vale o primeiro da lista.
 - Use nomes de `id` e de classe próprios em cada SVG e animações de até 5 segundos.

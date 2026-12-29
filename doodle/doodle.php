@@ -2,11 +2,14 @@
 // Doodle do topo: escolhe a arte pela data de São Paulo. Fora das datas de datas.json, não imprime nada.
 // Entra no default.php, dentro do <header>. Qualquer erro na configuração ou na arte deixa o banner normal.
 
-/** Data de uma regra no ano dado: "12-29", "pascoa-47" (dias antes ou depois da Páscoa) ou "second sunday of may". */
+/** Data de uma regra no ano dado: "12-29", "pascoa-47" (dias antes ou depois da Páscoa), "dia-256" (do ano) "second sunday of may" ou "second sunday of may -1 day". */
 function radar_doodle_data(string $regra, int $ano): string
 {
     if (preg_match('/^(\d\d)-(\d\d)$/', $regra, $m)) {
         return checkdate((int)$m[1], (int)$m[2], $ano) ? "$ano-$regra" : '';
+    }
+    if (preg_match('/^dia-(\d{1,3})$/', $regra, $m)) {
+        return date('Y-m-d', mktime(12, 0, 0, 1, (int)$m[1], $ano));
     }
     if (preg_match('/^pascoa([+-]\d+)?$/', $regra, $m)) {
         // Algoritmo gregoriano da Páscoa (Meeus)
@@ -16,7 +19,11 @@ function radar_doodle_data(string $regra, int $ano): string
         $n = $h + $l - 7 * intdiv($a + 11 * $h + 22 * $l, 451) + 114;
         return date('Y-m-d', mktime(12, 0, 0, intdiv($n, 31), $n % 31 + 1 + (int)($m[1] ?? 0), $ano));
     }
-    $t = strtotime("$regra $ano 12:00");
+    // O ano vem logo depois do mês, para aceitar contas no fim: "second sunday of may 2027 -1 day"
+    $t = strtotime(preg_replace('/^(.* of [a-z]+)/', '$1 ' . $ano, $regra, 1, $n) . ' 12:00');
+    if (!$n) {
+        return '';
+    }
     return $t ? date('Y-m-d', $t) : '';
 }
 
