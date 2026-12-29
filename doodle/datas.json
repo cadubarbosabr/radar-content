@@ -1,0 +1,9 @@
+[
+  {
+    "nome": "Ano Novo",
+    "de": "12-29",
+    "ate": "01-02",
+    "arte": "ano-novo",
+    "texto": "Feliz {ANO}"
+  }
+]

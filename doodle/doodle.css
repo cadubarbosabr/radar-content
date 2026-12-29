@@ -1,0 +1,14 @@
+/* A arte fica atrás do conteúdo do topo: textos, links e botões continuam por cima e clicáveis. */
+#doodle{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#doodle~div{background:none}
+#doodle svg{position:absolute;left:50%;transform:translateX(-50%);max-width:none}
+#doodle .larga svg{top:0}
+#doodle .celular{display:none}
+#doodle .celular svg{bottom:0}
+/* Sem espaço livre entre a marca e a busca, o topo ganha uma faixa para a arte */
+@media(max-width:999px){
+ header:has(>#doodle.tem-celular){padding-bottom:84px}
+ #doodle.tem-celular .larga{display:none}
+ #doodle.tem-celular .celular{display:block}
+}
+@media(prefers-reduced-motion:reduce){#doodle *{animation:none!important}}
