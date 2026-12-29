@@ -32,8 +32,9 @@ foreach (['repetidas' => true, 'diferentes' => false] as $grupo => $esperado) {
     }
 }
 // Rascunho em espera cede o lugar à versão de outro site; notícia no ar sempre barra.
-// Cada caso roda em outro processo, porque o coletor guarda a lista de títulos na memória.
-$funcoes = "date_default_timezone_set('America/Sao_Paulo');\n";
+// Cada caso usa uma cópia das funções, porque o coletor guarda a lista de títulos na memória.
+date_default_timezone_set('America/Sao_Paulo');
+$funcoes = '';
 foreach (['radar_known_posts', 'radar_waiting_yields', 'radar_topic_words', 'radar_topic_score', 'radar_topic_repeated'] as $f) {
     preg_match('/^function ' . $f . '\(.*?^\}\n/ms', $src, $m);
     $funcoes .= $m[0];
@@ -45,10 +46,12 @@ foreach ($casos['espera'] as [$novo, $link, $velho, $linkVelho, $esperado]) {
     mkdir("$base/rascunhos");
     $arq = $base . ($linkVelho === '' ? '/site/posts/' : '/rascunhos/') . date('Y-m-d') . '-0000-rdc-caso.md';
     file_put_contents($arq, "---\ntitle: \"$velho\"\n---\n- **Fonte Original (hoje):** [Ler]($linkVelho)\n");
-    file_put_contents("$base/caso.php", "<?php\n" . $funcoes . '$w = []; $r = radar_topic_repeated($argv[1], $argv[2], false, $argv[3], $w); echo $r !== "" ? "barra" : ($w ? "troca" : "nova");');
-    $saiu = trim((string)shell_exec(implode(' ', array_map('escapeshellarg', [PHP_BINARY, "$base/caso.php", $novo, "$base/site/posts", $link])) . ' 2>&1'));
+    eval("namespace caso$n;\n" . $funcoes);
+    $troca = [];
+    $r = ("caso$n\\radar_topic_repeated")($novo, "$base/site/posts", false, $link, $troca);
+    $saiu = $r !== '' ? 'barra' : ($troca ? 'troca' : 'nova');
     if ($saiu !== str_replace('no ar: ', '', $esperado)) $erros[] = "Espera: \"$novo\" deu \"$saiu\", e deveria dar \"$esperado\"";
-    unlink($arq); unlink("$base/caso.php"); rmdir("$base/rascunhos"); rmdir("$base/site/posts"); rmdir("$base/site"); rmdir($base);
+    unlink($arq); rmdir("$base/rascunhos"); rmdir("$base/site/posts"); rmdir("$base/site"); rmdir($base);
 }
 foreach ($erros as $e) echo "- $e\n";
 echo $erros ? 'PROVA REPROVADA: ' . count($erros) . " de $n casos falharam.\n" : "PROVA APROVADA: $n casos.\n";
