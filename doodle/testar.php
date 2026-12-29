@@ -21,6 +21,26 @@ foreach (['2026-12-28' => 'banner normal', '2026-12-29' => 'Feliz 2027', '2026-1
     '2027-12-29' => 'Feliz 2028', '2028-01-02' => 'Feliz 2028'] as $dia => $esperado) {
     confere($dia, $mostra($dia), $esperado);
 }
+echo "\nDemais datas\n";
+foreach (['2027-02-05' => 'banner normal', '2027-02-06' => 'Feliz Carnaval', '2027-02-09' => 'Feliz Carnaval', '2027-02-10' => 'Feliz Carnaval', '2027-02-11' => 'banner normal',
+    '2027-03-07' => 'banner normal', '2027-03-08' => 'Dia Internacional da Mulher', '2027-03-09' => 'banner normal',
+    '2027-03-25' => 'banner normal', '2027-03-26' => 'Feliz Páscoa', '2027-03-28' => 'Feliz Páscoa', '2027-03-29' => 'banner normal',
+    '2028-02-29' => 'Feliz Carnaval', '2028-04-16' => 'Feliz Páscoa', '2038-03-08' => 'Dia Internacional da Mulher', '2038-03-09' => 'Feliz Carnaval'] as $dia => $esperado) {
+    confere($dia, $mostra($dia), $esperado);
+}
+echo "\nCada item tem arte larga e de celular, sem repetir ids nem nomes de classe\n";
+$vistos = [];
+foreach (json_decode(file_get_contents(__DIR__ . '/datas.json'), true) as $item) {
+    foreach (['', '-celular'] as $tipo) {
+        $svg = (string)@file_get_contents(__DIR__ . "/arte/{$item['arte']}$tipo.svg");
+        preg_match_all('/\bid="([^"]+)"/', $svg, $m);
+        preg_match_all('/url\(#([^)]+)\)/', $svg, $u);
+        $ok = @simplexml_load_string($svg) !== false && count($m[1]) === count(array_unique($m[1])) && !array_intersect($m[1], $vistos)
+            && !array_diff($u[1], $m[1]) && !preg_match('/<(script|image|foreignObject)|\son\w+=|https?:(?!\/\/www\.w3\.org\/2000\/svg")/i', $svg);
+        $vistos = array_merge($vistos, $m[1]);
+        confere($item['arte'] . $tipo, $ok, true);
+    }
+}
 echo "\nHoras-limite no fuso de São Paulo (relógio do servidor em UTC)\n";
 foreach (['2026-12-29T02:59:59Z' => 'banner normal', '2026-12-29T03:00:00Z' => 'Feliz 2027', '2027-01-01T02:59:59Z' => 'Feliz 2027',
     '2027-01-01T03:00:00Z' => 'Feliz 2027', '2027-01-03T02:59:59Z' => 'Feliz 2027', '2027-01-03T03:00:00Z' => 'banner normal'] as $hora => $esperado) {

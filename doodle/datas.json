@@ -5,5 +5,26 @@
     "ate": "01-02",
     "arte": "ano-novo",
     "texto": "Feliz {ANO}"
+  },
+  {
+    "nome": "Dia da Mulher",
+    "de": "03-08",
+    "ate": "03-08",
+    "arte": "dia-da-mulher",
+    "texto": "Dia Internacional da Mulher"
+  },
+  {
+    "nome": "Carnaval",
+    "de": "pascoa-50",
+    "ate": "pascoa-46",
+    "arte": "carnaval",
+    "texto": "Feliz Carnaval"
+  },
+  {
+    "nome": "Páscoa",
+    "de": "pascoa-2",
+    "ate": "pascoa",
+    "arte": "pascoa",
+    "texto": "Feliz Páscoa"
   }
 ]

@@ -11,6 +11,7 @@ parar() { echo "PAROU: $1 Nada foi alterado no site."; exit 1; }
 [ -f "$PAG" ] && [ -d "$SITE/posts" ] || parar "não achei o Radar em $SITE."
 mkdir "$T/p" && sed '1,/^#PACOTE$/d' "$EU" | base64 -d 2>/dev/null | tar xzf - -C "$T/p" 2>/dev/null && [ -s "$T/p/doodle.php" ] && [ -s "$T/p/arte/ano-novo-celular.svg" ] || parar "o arquivo chegou incompleto."
 php -l "$T/p/doodle.php" >/dev/null || parar "o código do doodle tem erro."
+php -r 'require "$argv[1]/doodle.php"; foreach (json_decode(file_get_contents("$argv[1]/datas.json"), true) as $i) { $h = radar_doodle_html(radar_doodle_data($i["de"], 2027), $argv[1]); if (substr_count($h, "<svg") !== 2) exit(1); echo "Arte conferida: $i[nome]\n"; }' "$T/p" || parar "uma das datas não gerou a arte."
 cp -r "$T/p" "$NOVA" && chmod 755 "$NOVA" "$NOVA/arte" && chmod 644 "$NOVA"/*.* "$NOVA"/arte/* || parar "não consegui copiar a arte."
 # Cópias da página: a definitiva e duas de teste, com a data fixa dentro e fora do período
 cat > "$T/monta.php" <<'P'
@@ -52,5 +53,5 @@ for i in 1 2 3; do
   sleep 5
 done
 echo "Backup: $BK"
-echo "PRONTO: doodle instalado; hoje ele $([ "$quer" = 1 ] && echo aparece || echo não aparece)."
+echo "PRONTO: doodles instalados; hoje $([ "$quer" = 1 ] && echo há um no ar || echo o banner é o normal)."
 exit 0
