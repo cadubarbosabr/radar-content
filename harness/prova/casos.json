@@ -28,5 +28,14 @@
   ["KFC Japão alerta sobre violação de dados que afeta até 17,45 milhões de clientes", "A violação de dados da Quest Diagnostics afeta 2,45 milhões de pessoas"],
   ["Google encontra backdoor no utilitário Linux Anacron que dá acesso root", "Uma falha no kernel Linux de 8 anos dá aos invasores acesso root"],
   ["CISA pede correção urgente de duas falhas zero-day do Quantum CatDV", "Hackers exploram duas falhas zero-day do Quantum CatDV para criar contas de administrador"]
+ ],
+ "espera": [
+  ["Microsoft prepara driver nativo para deixar SSDs até 34% mais rápidos no Windows 11", "https://site-b.example/ssd", "Microsoft quer deixar seu SSD 34% mais rápido no Windows", "https://site-a.example/ssd", "troca"],
+  ["EUA removem empresa chinesa de memória CXMT da lista negra do Pentágono", "https://site-b.example/cxmt", "Os EUA removem a CXMT da lista de “empresas militares chinesas” do Pentágono, citando uma decisão do tribunal de apelações de agosto, depois que a CXMT foi processada no início deste ano (Reuters)", "https://www.techmeme.com/261228/p1", "troca"],
+  ["Microsoft prepara driver nativo para deixar SSDs até 34% mais rápidos no Windows 11", "https://www.site-a.example/outra", "Microsoft quer deixar seu SSD 34% mais rápido no Windows", "https://site-a.example/ssd", "barra"],
+  ["Microsoft prepara driver nativo para deixar SSDs até 34% mais rápidos no Windows 11", "https://news.google.com/rss/articles/x", "Microsoft quer deixar seu SSD 34% mais rápido no Windows", "https://site-a.example/ssd", "barra"],
+  ["Microsoft prepara driver nativo para deixar SSDs até 34% mais rápidos no Windows 11", "https://site-b.example/ssd", "Microsoft quer deixar seu SSD 34% mais rápido no Windows", "", "no ar: barra"],
+  ["EUA removem empresa chinesa de memória CXMT da lista negra do Pentágono", "https://www.bloomberg.com/news/x", "Os EUA removem a CXMT da lista de “empresas militares chinesas” do Pentágono", "https://www.techmeme.com/261228/p1", "barra"],
+  ["Google encontra backdoor no utilitário Linux Anacron que dá acesso root", "https://site-b.example/anacron", "Uma falha no kernel Linux de 8 anos dá aos invasores acesso root", "https://site-a.example/kernel", "nova"]
  ]
 }

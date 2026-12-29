@@ -2,6 +2,14 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 29/12/2026
+
+### Rascunho em espera não bloqueia mais a notícia (`coletor/corrigir-espera.php`)
+- Só notícia no ar barra repetição. Se a mesma história chegar de outro site, ela entra no lugar do rascunho em espera, que é separado sem ser apagado.
+- Não há troca quando a versão nova é do mesmo site ou vem do Google Notícias, do Techmeme ou da Bloomberg, que bloqueiam a leitura.
+- A prova passou de 24 para 31 casos e agora roda no servidor antes de o coletor ser trocado.
+- A notícia do SSD no Windows 11, barrada por engano em 29/12, foi liberada para a coleta seguinte.
+
 ## 28/12/2026
 
 ### Relógio na Hostinger (`relogio/`)
