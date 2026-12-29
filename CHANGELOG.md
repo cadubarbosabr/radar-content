@@ -6,9 +6,9 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ### Doodle comemorativo no topo (`doodle/`)
 - O topo da página inicial ganha uma arte conforme a data, no horário de São Paulo. Fora das datas, a página fica igual à normal.
-- Primeira arte: Ano Novo, de 29/12 a 02/01. O ano muda sozinho.
+- São 13 datas: Ano Novo, Carnaval, Dia da Mulher, Páscoa, Dia das Mães, Dia dos Namorados, São João, Dia dos Pais, Independência, Dia do Programador, Dia das Crianças, Consciência Negra e Natal.
 - Uma data nova pede só um item em `datas.json` e a arte. Datas móveis, como Carnaval e Páscoa, já são calculadas.
-- `previa.php` simula qualquer data no computador e `testar.php` roda os 35 testes.
+- `previa.php` simula qualquer data no computador e `testar.php` roda os 129 testes.
 
 ### Rascunho em espera não bloqueia mais a notícia (`coletor/corrigir-espera.php`)
 - Só notícia no ar barra repetição. Se a mesma história chegar de outro site, ela entra no lugar do rascunho em espera, que é separado sem ser apagado.
