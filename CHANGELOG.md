@@ -2,6 +2,13 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 30/12/2026
+
+### Coleta volta a ter 10 vagas (`harness/instalar-coleta.sh`)
+- Rascunho à espera da matéria original não tira mais vaga de notícia nova. Antes, a fila de 20 contava os parados, e a coleta chegou a ter só 6 vagas.
+- Todos os rascunhos da fila seguem para o tratamento, e não só os 20 mais recentes. Assim, os parados saem mesmo após 36 horas.
+- Com 60 rascunhos na fila, a coleta para e avisa.
+
 ## 29/12/2026
 
 ### Doodle comemorativo no topo (`doodle/`)
