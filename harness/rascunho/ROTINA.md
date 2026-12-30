@@ -6,7 +6,7 @@ Nada vai ao ar sem tratamento. Ler `harness/MANUAL.md` antes de tudo; ele vale i
 
 `P` é uma pasta no scratchpad, fora do repositório, que é público.
 
-1. **Coletar.** `bash harness/rascunho/rodar.sh harness/instalar-coleta.sh P`. Coleta até 10 rascunhos, com no máximo 20 na fila, e traz todos para `P`. Nenhum rascunho: ir ao passo 7.
+1. **Coletar.** `bash harness/rascunho/rodar.sh harness/instalar-coleta.sh P`. Coleta até 10 rascunhos, sem contar os que esperam a fonte, e traz todos para `P`. Com 60 na fila, a coleta para. Nenhum rascunho: ir ao passo 7.
 2. **Ler a fonte** de cada um. Bloqueada: não contornar e não publicar. Deixar fora da lista, para esperar a próxima execução; depois de 36 horas, separar. Enquanto espera, se a mesma história chegar de outro site legível, o coletor troca um pelo outro (`TROCADA` no log).
 3. **Decidir.** Separar (`descartar`, com `motivo`) o que for fraco, repetido ou não disser o que aconteceu. Comparar com as notícias no ar dos últimos 4 dias, inclusive de outros veículos.
 4. **Escrever `harness/rascunho/tratamento.json`:** lista com `id`, `acao` (`publicar` ou `descartar`), `motivo`, `titulo`, `fato`, `pratica`, `evidencias` e `alerta`. Para publicar, título e fato são obrigatórios. Rascunho fora da lista espera a próxima execução.
