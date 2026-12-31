@@ -122,15 +122,17 @@ foreach ($queue as $cand) {
 P
 );
 
-$troca(
-    "        \$brTaken += isset(\$cand['br_slot']) ? 1 : 0;\n        \$usedSources[\$cand['feed']['id']] = true;\n        \$selectedTitleKw[] = \$candKw;\n        continue;\n",
-    "        \$gnTaken += isset(\$cand['gn_slot']) ? 1 : 0;\n        \$brTaken += isset(\$cand['br_slot']) ? 1 : 0;\n        \$usedSources[\$cand['feed']['id']] = true;\n        \$selectedTitleKw[] = \$candKw;\n        continue;\n"
+$s = preg_replace(
+    '/^([ \t]*)\$brTaken \+= isset\(\$cand\[\'br_slot\'\]\) \? 1 : 0;\n/m',
+    "$1\$gnTaken += isset(\$cand['gn_slot']) ? 1 : 0;\n$0",
+    $s,
+    -1,
+    $nBr
 );
-
-$troca(
-    "    \$published++;\n    \$brTaken += isset(\$cand['br_slot']) ? 1 : 0;\n    \$usedSources[\$cand['feed']['id']] = true;\n    \$selectedTitleKw[] = \$candKw;\n\n",
-    "    \$published++;\n    \$gnTaken += isset(\$cand['gn_slot']) ? 1 : 0;\n    \$brTaken += isset(\$cand['br_slot']) ? 1 : 0;\n    \$usedSources[\$cand['feed']['id']] = true;\n    \$selectedTitleKw[] = \$candKw;\n\n"
-);
+if ($nBr < 1) {
+    fwrite(STDERR, "Nenhum incremento de \$brTaken encontrado.\n");
+    exit(2);
+}
 
 file_put_contents($out, $s);
 echo "Correção aplicada: regra própria de GoodNews instalada.\n";
