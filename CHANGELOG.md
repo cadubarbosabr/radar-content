@@ -2,6 +2,13 @@
 
 Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mais antiga. As datas são de Brasília.
 
+## 01/01/2027
+
+### Sites que recusam a leitura não ocupam mais vagas (`coletor/corrigir-sites.php`)
+- Techmeme, The Information, Tecnoblog e Bloomberg deixam de gerar rascunhos, porque a matéria original não pode ser lida e a notícia nunca seria publicada.
+- Eles continuam contando na importância do assunto, e a vaga vai para outro site com a mesma história, se houver.
+- O registro da coleta mostra quantas notícias ficaram de fora por esse motivo. A prova passou de 31 para 39 casos.
+
 ## 30/12/2026
 
 ### Coleta volta a ter 10 vagas (`harness/instalar-coleta.sh`)
