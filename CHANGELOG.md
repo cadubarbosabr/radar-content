@@ -4,6 +4,11 @@ Mudanças no portal https://radar.cadubarbosa.com.br, da mais recente para a mai
 
 ## 01/01/2027
 
+### Aba Briefing aposentada (`coletor/instalar-aposentar-briefing.sh`)
+- Os 10 posts que estavam em `Briefing` foram reclassificados nas categorias correspondentes (3 em `Technology`, 3 em `Business`, 2 em `IAM`, 1 em `Cyber` e 1 em `AI`), preservando todos os endereços `/noticia/...`.
+- O fallback de categoria em `materia.php` passou de `Briefing` para `Technology`, evitando que a aba volte a aparecer automaticamente.
+- A barra de filtros do portal passou a exibir apenas as 8 categorias ativas (`AI`, `Business`, `Consulting`, `Cyber`, `Financial`, `GoodNews`, `IAM`, `Technology`).
+
 ### Sites que recusam a leitura não ocupam mais vagas (`coletor/corrigir-sites.php`)
 - Techmeme, The Information, Tecnoblog e Bloomberg deixam de gerar rascunhos, porque a matéria original não pode ser lida e a notícia nunca seria publicada.
 - Eles continuam contando na importância do assunto, e a vaga vai para outro site com a mesma história, se houver.
