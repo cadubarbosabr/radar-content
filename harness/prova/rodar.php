@@ -5,7 +5,7 @@ $src = (string)file_get_contents($argv[1]);
 $casos = json_decode((string)file_get_contents($argv[2] ?? __DIR__ . '/casos.json'), true);
 if (!is_array($casos)) { echo "Lista de casos inválida.\n"; exit(2); }
 // Carrega só as funções testadas, sem rodar o coletor
-foreach (['radar_pt_br', 'radar_fix_terms', 'radar_topic_words', 'radar_topic_score', 'radar_known_posts', 'radar_waiting_yields', 'radar_topic_repeated'] as $f) {
+foreach (['radar_pt_br', 'radar_fix_terms', 'radar_topic_words', 'radar_topic_score', 'radar_known_posts', 'radar_waiting_yields', 'radar_topic_repeated', 'radar_unreadable_site'] as $f) {
     if (!preg_match('/^function ' . $f . '\(.*?^\}\n/ms', $src, $m)) { echo "Falta a função $f no coletor.\n"; exit(2); }
     eval($m[0]);
 }
@@ -52,6 +52,11 @@ foreach ($casos['espera'] as [$novo, $link, $velho, $linkVelho, $esperado]) {
     $saiu = $r !== '' ? 'barra' : ($troca ? 'troca' : 'nova');
     if ($saiu !== str_replace('no ar: ', '', $esperado)) $erros[] = "Espera: \"$novo\" deu \"$saiu\", e deveria dar \"$esperado\"";
     unlink($arq); rmdir("$base/rascunhos"); rmdir("$base/site/posts"); rmdir("$base/site"); rmdir($base);
+}
+// Site que recusa a leitura não gera rascunho; nome parecido não conta
+foreach ($casos['bloqueados'] as [$link, $esperado]) {
+    $n++;
+    if (radar_unreadable_site($link) !== $esperado) $erros[] = "Site: $link deveria " . ($esperado ? 'ficar fora das vagas' : 'poder gerar rascunho');
 }
 foreach ($erros as $e) echo "- $e\n";
 echo $erros ? 'PROVA REPROVADA: ' . count($erros) . " de $n casos falharam.\n" : "PROVA APROVADA: $n casos.\n";

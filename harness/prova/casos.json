@@ -37,5 +37,15 @@
   ["Microsoft prepara driver nativo para deixar SSDs até 34% mais rápidos no Windows 11", "https://site-b.example/ssd", "Microsoft quer deixar seu SSD 34% mais rápido no Windows", "", "no ar: barra"],
   ["EUA removem empresa chinesa de memória CXMT da lista negra do Pentágono", "https://www.bloomberg.com/news/x", "Os EUA removem a CXMT da lista de “empresas militares chinesas” do Pentágono", "https://www.techmeme.com/261228/p1", "barra"],
   ["Google encontra backdoor no utilitário Linux Anacron que dá acesso root", "https://site-b.example/anacron", "Uma falha no kernel Linux de 8 anos dá aos invasores acesso root", "https://site-a.example/kernel", "nova"]
- ]
+ ],
+  "bloqueados": [
+    ["https://www.techmeme.com/261230/p1#a1", true],
+    ["https://www.theinformation.com/articles/x", true],
+    ["https://tecnoblog.net/noticias/x/", true],
+    ["https://www.bloomberg.com/news/articles/x", true],
+    ["https://www.bloomberglinea.com.br/tech/x", false],
+    ["https://canaltech.com.br/seguranca/x/", false],
+    ["https://itforum.com.br/noticias/x/", false],
+    ["https://exemplo.com/?u=https://tecnoblog.net/x", false]
+  ]
 }
