@@ -91,7 +91,7 @@ if ($restantes > 0) {
     exit(3);
 }
 
-// Troca fallback 'Briefing' -> 'Technology' em default.php e materia.php (se presente)
+// Prepara troca de fallback 'Briefing' -> 'Technology' em default.php e materia.php (validação php -l ocorre em bash)
 $fallbacks = 0;
 foreach (['default.php', 'materia.php'] as $arq) {
     $path = $site . '/' . $arq;
@@ -108,21 +108,7 @@ foreach (['default.php', 'materia.php'] as $arq) {
         fwrite(STDERR, "Falha ao preparar {$arq}\n");
         exit(1);
     }
-    exec('php -l ' . escapeshellarg($tmp) . ' 2>&1', $lintOut, $lintCode);
-    if ($lintCode !== 0) {
-        fwrite(STDERR, "Erro de sintaxe em {$arq}: " . implode(' ', $lintOut) . "\n");
-        exit(1);
-    }
-    if (!copy($path, "$bk/$arq")) {
-        fwrite(STDERR, "Falha no backup de {$arq}\n");
-        exit(1);
-    }
-    if (file_put_contents($path, $depois, LOCK_EX) !== strlen($depois)) {
-        fwrite(STDERR, "Falha ao gravar {$arq}\n");
-        exit(1);
-    }
-    unlink($tmp);
-    echo "FALLBACK: {$arq} ({$c} substituição)\n";
+    echo "FALLBACK_CANDIDATO: {$arq} ({$c} substituição)\n";
     $fallbacks += $c;
 }
 
@@ -136,7 +122,7 @@ mkdir -p "$BK/posts" || parar "o backup falhou."
 
 indice() {
   [ -f "$SITE/scripts/radar-index.php" ] || return 0
-  php -r 'require $argv[1] . "/scripts/radar-index.php"; radar_build_posts_index($argv[1]);' "$SITE" >/dev/null 2>"$T/indice" && ! grep -qE 'Fatal|Parse' "$T/indice"
+  php -d display_errors=1 -r 'require $argv[1] . "/scripts/radar-index.php"; radar_build_posts_index($argv[1]);' "$SITE" >/dev/null 2>"$T/indice" && ! grep -qE 'Fatal|Parse' "$T/indice"
 }
 
 desfazer() {
@@ -147,8 +133,19 @@ desfazer() {
   exit 1
 }
 
-SAIDA="$(php "$T/aposentar.php" "$SITE" "$BK" 2>&1)" || { echo "$SAIDA"; desfazer "a reclassificação falhou."; }
+SAIDA="$(php -d display_errors=1 -d error_reporting=E_ALL "$T/aposentar.php" "$SITE" "$BK" 2>&1)" || { echo "$SAIDA"; desfazer "a reclassificação falhou."; }
 echo "$SAIDA"
+
+# Aplica fallback em default.php e materia.php após conferir sintaxe em bash
+for a in default.php materia.php; do
+  CAND="$BK/$a.novo"
+  [ -f "$CAND" ] || continue
+  php -l "$CAND" >/dev/null || desfazer "erro de sintaxe no fallback de $a."
+  cp -p "$SITE/$a" "$BK/$a" || desfazer "falha no backup de $a."
+  chmod --reference="$SITE/$a" "$CAND" 2>/dev/null || chmod 644 "$CAND"
+  mv -f "$CAND" "$SITE/$a" || desfazer "falha ao atualizar $a."
+  echo "FALLBACK_APLICADO: $a"
+done
 
 if echo "$SAIDA" | grep -q "RESUMO: movidos=0 fallbacks=0"; then
   rmdir "$BK/posts" "$BK" 2>/dev/null || true
